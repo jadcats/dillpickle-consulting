@@ -1,0 +1,29 @@
+{
+  "photos": [
+    {
+      "title": "Morning Light Along the Coast",
+      "collection": "Travel & Places",
+      "image": "/images/sample-travel-01.jpg"
+    },
+    {
+      "title": "Fresh Dill & Roasted Veggies",
+      "collection": "Food & Kitchen",
+      "image": "/images/sample-food-01.jpg"
+    },
+    {
+      "title": "Quiet Corner in Des Plaines",
+      "collection": "Home & Details",
+      "image": "/images/sample-home-01.jpg"
+    },
+    {
+      "title": "Afternoon Walk with Taylor & Toby",
+      "collection": "Taylor & Toby",
+      "image": "/images/sample-taylor-toby-01.jpg"
+    },
+    {
+      "title": "Everyday Coffee & Notebook",
+      "collection": "Portraits & Everyday",
+      "image": "/images/sample-everyday-01.jpg"
+    }
+  ]
+}

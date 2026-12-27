@@ -43,6 +43,15 @@
           "Serve the warm veggies with a generous drizzle of creamy dill sauce."
         ]
       }
+    },
+    {
+      "title": "Peanut Butter Blossoms",
+      "slug": "peanutbutterblossoms",
+      "date": "2026-12-27",
+      "category": "Cooking",
+      "featured": false,
+      "image": "/images/Logo.png",
+      "excerpt": "Hello"
     }
   ]
 }

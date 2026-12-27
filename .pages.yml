@@ -116,3 +116,4 @@ content:
             label: Photo
             type: image
             required: true
+

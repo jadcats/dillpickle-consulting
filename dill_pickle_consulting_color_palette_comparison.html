@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dill Pickle Consulting — Color Palette Comparison</title>
+
+  <!-- Google Fonts: Playfair Display & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Keep outer chrome neutral light gray so it never competes with the palettes */
+    body {
+      background-color: #F3F4F6;
+      color: #1F2937;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Smooth swatch hover lift */
+    .swatch-row {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .swatch-row:hover {
+      transform: translateX(3px);
+    }
+
+    /* Toast animation */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-visible {
+      animation: toastIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =================================================================
+       NEUTRAL HEADER CHROME
+       ================================================================= -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.2em] text-gray-500 font-semibold">
+          Dill Pickle Consulting &middot; Redesign Studio
+        </p>
+        <h1 class="font-serif text-2xl sm:text-3xl text-gray-900 font-medium mt-0.5">
+          Visual Color Palette Comparison
+        </h1>
+      </div>
+      <div class="flex items-center gap-3 text-xs text-gray-500">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-100 border border-gray-200">
+          Click any swatch to copy its hex
+        </span>
+        <a
+          href="#livePreviewSection"
+          class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gray-900 text-white font-medium hover:bg-gray-700 transition-colors"
+        >
+          Full Layout Preview &darr;
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================================================================
+       SIDE-BY-SIDE 4-PALETTE GRID
+       ================================================================= -->
+  <main class="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-12 w-full flex-1">
+    <div id="paletteGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+      <!-- Palette cards are injected via JavaScript -->
+    </div>
+
+    <!-- =================================================================
+         FULL-WIDTH LIVE SAMPLE LAYOUT PREVIEW
+         ================================================================= -->
+    <section id="livePreviewSection" class="mt-14 scroll-mt-28">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+        <div>
+          <p class="text-xs uppercase tracking-[0.18em] text-gray-500 font-semibold">
+            Full-Scale Preview
+          </p>
+          <h2 class="font-serif text-2xl sm:text-3xl text-gray-900 mt-1">
+            See It Together: <span id="activePaletteTitle" class="italic font-normal">Minimalist Gallery</span>
+          </h2>
+        </div>
+
+        <!-- Quick Palette Switcher Pills -->
+        <div id="previewSwitcher" class="flex flex-wrap gap-2">
+          <!-- Buttons injected via JavaScript -->
+        </div>
+      </div>
+
+      <!-- Simulated Browser Frame -->
+      <div class="rounded-2xl overflow-hidden border border-gray-300 shadow-lg bg-white">
+        <!-- Neutral Browser Chrome Bar -->
+        <div class="bg-gray-100 border-b border-gray-200 px-4 py-2.5 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-gray-300"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-gray-300"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-gray-300"></span>
+          <div class="ml-3 flex-1 max-w-md bg-white border border-gray-200 rounded-md px-3 py-1 text-[11px] text-gray-500 font-mono">
+            dillpickleconsulting.com
+          </div>
+        </div>
+
+        <!-- Live Themed Website Canvas -->
+        <div id="liveCanvas" class="transition-colors duration-300">
+          <!-- Header Nav Bar -->
+          <div id="liveHeader" class="px-6 sm:px-10 py-5 flex items-center justify-between border-b transition-colors duration-300">
+            <div class="flex items-center gap-2.5">
+              <span id="liveDot" class="w-2.5 h-2.5 rounded-full"></span>
+              <span id="liveWordmark" class="font-serif text-xl sm:text-2xl tracking-tight font-medium">
+                Dill Pickle Consulting
+              </span>
+            </div>
+            <nav id="liveNav" class="hidden sm:flex items-center gap-7 text-sm font-medium">
+              <span>Journal</span>
+              <span>Photography</span>
+              <span>Recipes</span>
+              <span>About</span>
+            </nav>
+            <button
+              id="liveNavCta"
+              type="button"
+              class="px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition-opacity hover:opacity-90"
+            >
+              Subscribe
+            </button>
+          </div>
+
+          <!-- Hero Band -->
+          <div class="px-6 sm:px-10 py-14 sm:py-16 max-w-5xl mx-auto text-center">
+            <span
+              id="liveHeroTag"
+              class="inline-block px-3.5 py-1 rounded-full text-[11px] uppercase tracking-[0.18em] font-semibold mb-4"
+            >
+              Modern Lifestyle &amp; Photography
+            </span>
+            <h3 id="liveHeroHeading" class="font-serif text-3xl sm:text-5xl leading-[1.15] font-medium max-w-3xl mx-auto">
+              Stories, spaces, recipes, and everyday photography by Jessica &amp; Cedric.
+            </h3>
+            <p id="liveHeroCopy" class="mt-4 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+              A warm, uncluttered home for honest recipes, slow travel notes, thoughtful home organization, and life with Taylor &amp; Toby.
+            </p>
+            <div class="mt-7 flex flex-wrap items-center justify-center gap-4">
+              <button
+                id="livePrimaryBtn"
+                type="button"
+                class="px-6 py-3 rounded-full text-sm font-semibold transition-opacity hover:opacity-90"
+              >
+                Explore the Journal
+              </button>
+              <button
+                id="liveSecondaryBtn"
+                type="button"
+                class="px-6 py-3 rounded-full text-sm font-medium border transition-opacity hover:opacity-80"
+              >
+                View Photography
+              </button>
+            </div>
+          </div>
+
+          <!-- Recipe Card Snippet Section -->
+          <div class="px-6 sm:px-10 pb-14 max-w-5xl mx-auto">
+            <div
+              id="liveRecipeCard"
+              class="rounded-2xl border p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center transition-colors duration-300"
+            >
+              <!-- Image side -->
+              <div class="lg:col-span-5 overflow-hidden rounded-xl aspect-[4/3]">
+                <img
+                  src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=900&q=80"
+                  alt="Crispy herb-roasted potatoes with dill sauce"
+                  class="w-full h-full object-cover"
+                  onerror="this.src='https://placehold.co/800x600/E5E5E2/1A1A1A?text=Recipe+Photo';"
+                />
+              </div>
+
+              <!-- Recipe Details side -->
+              <div class="lg:col-span-7">
+                <div class="flex flex-wrap items-center gap-3 mb-2.5">
+                  <span
+                    id="liveRecipeTag"
+                    class="px-2.5 py-1 rounded-full text-[11px] uppercase tracking-wider font-semibold"
+                  >
+                    Cooking
+                  </span>
+                  <span id="liveRecipeMeta" class="text-xs">
+                    Prep 15m &middot; Cook 35m &middot; Serves 4
+                  </span>
+                </div>
+
+                <h4 id="liveRecipeTitle" class="font-serif text-2xl sm:text-3xl leading-snug font-medium">
+                  Crispy Herb-Roasted Potatoes
+                </h4>
+                <p id="liveRecipeBody" class="mt-2.5 text-sm leading-relaxed">
+                  Golden, crisp-edged baby potatoes roasted cut-side down and served over a cool, garlicky Greek yogurt sauce loaded with fresh dill and lemon.
+                </p>
+
+                <!-- Mini Divider -->
+                <hr id="liveRecipeDivider" class="my-5" />
+
+                <!-- Mini Ingredient Preview -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm mb-6" id="liveIngredients">
+                  <div class="flex items-center gap-2">
+                    <span class="live-check w-3.5 h-3.5 rounded border inline-block shrink-0"></span>
+                    <span><strong>1 ½ lbs</strong> baby potatoes, halved</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="live-check w-3.5 h-3.5 rounded border inline-block shrink-0"></span>
+                    <span><strong>½ cup</strong> plain Greek yogurt</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="live-check w-3.5 h-3.5 rounded border inline-block shrink-0"></span>
+                    <span><strong>2 tbsp</strong> fresh dill, chopped</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="live-check w-3.5 h-3.5 rounded border inline-block shrink-0"></span>
+                    <span><strong>1 tbsp</strong> fresh lemon juice</span>
+                  </div>
+                </div>
+
+                <button
+                  id="liveRecipeBtn"
+                  type="button"
+                  class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-opacity hover:opacity-90"
+                >
+                  Read Story &amp; Recipe &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle Copy Toast Notification -->
+  <div
+    id="copyToast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bg-gray-900 text-white text-xs font-medium shadow-lg"
+    role="status"
+    aria-live="polite"
+  >
+    Copied!
+  </div>
+
+  <!-- =================================================================
+       JAVASCRIPT: PALETTE DATA, SWATCH RENDERING & LIVE PREVIEW
+       ================================================================= -->
+  <script>
+    const palettes = [
+      {
+        id: 'minimalist',
+        name: 'Minimalist Gallery',
+        mood: 'Crisp, airy, photo-first',
+        swatches: [
+          { role: 'Background', name: 'Pure White', hex: '#FFFFFF', textOn: '#1A1A1A', border: true },
+          { role: 'Surface / Card', name: 'Soft Alabaster', hex: '#F7F7F5', textOn: '#1A1A1A', border: true },
+          { role: 'Primary Text', name: 'Soft Charcoal', hex: '#1A1A1A', textOn: '#FFFFFF' },
+          { role: 'Secondary Text', name: 'Warm Slate', hex: '#6E6E6A', textOn: '#FFFFFF' },
+          { role: 'Border / Accent', name: 'Stone Gray', hex: '#E5E5E2', textOn: '#1A1A1A', border: true },
+        ],
+        ui: {
+          bg: '#FFFFFF',
+          surface: '#F7F7F5',
+          primaryText: '#1A1A1A',
+          secondaryText: '#6E6E6A',
+          border: '#E5E5E2',
+          accent: '#1A1A1A',
+          accentText: '#FFFFFF',
+          tagBg: '#E5E5E2',
+          tagText: '#1A1A1A',
+          dot: '#1A1A1A',
+        },
+      },
+      {
+        id: 'terracotta',
+        name: 'Warm Terracotta & Linen',
+        mood: 'Cozy, inviting, tactile',
+        swatches: [
+          { role: 'Background', name: 'Warm Linen', hex: '#F6F2EC', textOn: '#3A302A', border: true },
+          { role: 'Surface / Card', name: 'Cream Paper', hex: '#FFFDF9', textOn: '#3A302A', border: true },
+          { role: 'Primary Text', name: 'Espresso', hex: '#3A302A', textOn: '#FFFDF9' },
+          { role: 'Accent', name: 'Muted Terracotta', hex: '#B86B52', textOn: '#FFFDF9' },
+          { role: 'Secondary Accent', name: 'Warm Sand', hex: '#DCCBB8', textOn: '#3A302A' },
+        ],
+        ui: {
+          bg: '#F6F2EC',
+          surface: '#FFFDF9',
+          primaryText: '#3A302A',
+          secondaryText: '#6E5D52',
+          border: '#DCCBB8',
+          accent: '#B86B52',
+          accentText: '#FFFDF9',
+          tagBg: '#DCCBB8',
+          tagText: '#3A302A',
+          dot: '#B86B52',
+        },
+      },
+      {
+        id: 'coastal',
+        name: 'Coastal Slate & Crisp White',
+        mood: 'Calm, timeless, modern',
+        swatches: [
+          { role: 'Background', name: 'Cool Off-White', hex: '#F8FAFB', textOn: '#243442', border: true },
+          { role: 'Surface / Card', name: 'Pure White', hex: '#FFFFFF', textOn: '#243442', border: true },
+          { role: 'Primary Text', name: 'Deep Slate', hex: '#243442', textOn: '#FFFFFF' },
+          { role: 'Accent', name: 'Dusty Blue-Gray', hex: '#6B879B', textOn: '#FFFFFF' },
+          { role: 'Border / Divider', name: 'Mist Gray', hex: '#DCE3E8', textOn: '#243442', border: true },
+        ],
+        ui: {
+          bg: '#F8FAFB',
+          surface: '#FFFFFF',
+          primaryText: '#243442',
+          secondaryText: '#6B879B',
+          border: '#DCE3E8',
+          accent: '#243442',
+          accentText: '#FFFFFF',
+          tagBg: '#DCE3E8',
+          tagText: '#243442',
+          dot: '#6B879B',
+        },
+      },
+      {
+        id: 'retro',
+        name: 'Bold Editorial / Retro Edge',
+        mood: 'Playful, high-contrast',
+        swatches: [
+          { role: 'Background', name: 'Crisp White', hex: '#FFFFFF', textOn: '#141414', border: true },
+          { role: 'Surface / Card', name: 'Pale Butter', hex: '#FDF8E7', textOn: '#141414', border: true },
+          { role: 'Primary Text', name: 'Ink Black', hex: '#141414', textOn: '#FFFFFF' },
+          { role: 'Accent', name: 'Cobalt Blue', hex: '#2347A6', textOn: '#FFFFFF' },
+          { role: 'Pop Accent', name: 'Marigold', hex: '#E6A82E', textOn: '#141414' },
+        ],
+        ui: {
+          bg: '#FFFFFF',
+          surface: '#FDF8E7',
+          primaryText: '#141414',
+          secondaryText: '#4A4A46',
+          border: '#141414',
+          accent: '#2347A6',
+          accentText: '#FFFFFF',
+          tagBg: '#E6A82E',
+          tagText: '#141414',
+          dot: '#2347A6',
+        },
+      },
+    ];
+
+    let activePaletteId = palettes[0].id;
+    let toastTimer = null;
+
+    // Copy hex helper (works reliably inside iframes)
+    function copyHex(hex) {
+      const textarea = document.createElement('textarea');
+      textarea.value = hex;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        // Fallback ignored safely
+      }
+      document.body.removeChild(textarea);
+
+      const toast = document.getElementById('copyToast');
+      toast.textContent = `Copied! ${hex}`;
+      toast.classList.remove('hidden', 'toast-visible');
+      void toast.offsetWidth; // trigger reflow
+      toast.classList.add('toast-visible');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 1800);
+    }
+
+    // Render the 4 side-by-side palette cards
+    function renderPaletteCards() {
+      const grid = document.getElementById('paletteGrid');
+      grid.innerHTML = palettes
+        .map((p) => {
+          const isSelected = p.id === activePaletteId;
+          return `
+            <article
+              class="bg-white rounded-2xl border ${
+                isSelected ? 'border-gray-900 ring-2 ring-gray-900/10' : 'border-gray-200'
+              } shadow-sm flex flex-col overflow-hidden transition-all"
+            >
+              <!-- Card Header -->
+              <div class="p-5 pb-4 border-b border-gray-100">
+                <h2 class="font-serif text-lg font-semibold text-gray-900 leading-snug">
+                  ${p.name}
+                </h2>
+                <p class="text-xs text-gray-500 mt-1">${p.mood}</p>
+              </div>
+
+              <!-- Stacked Large Color Swatches -->
+              <div class="p-4 space-y-2">
+                ${p.swatches
+                  .map(
+                    (s) => `
+                    <button
+                      type="button"
+                      onclick="copyHex('${s.hex}')"
+                      title="Click to copy ${s.hex}"
+                      class="swatch-row w-full rounded-xl px-3.5 py-3 flex items-center justify-between text-left cursor-pointer ${
+                        s.border ? 'border border-gray-200/80' : ''
+                      }"
+                      style="background-color: ${s.hex}; color: ${s.textOn};"
+                    >
+                      <div class="min-w-0 pr-2">
+                        <span class="block text-[10px] uppercase tracking-wider opacity-80 font-semibold">
+                          ${s.role}
+                        </span>
+                        <span class="block text-xs font-medium truncate mt-0.5">
+                          ${s.name}
+                        </span>
+                      </div>
+                      <span class="font-mono text-xs font-semibold shrink-0 opacity-95">
+                        ${s.hex}
+                      </span>
+                    </button>
+                  `
+                  )
+                  .join('')}
+              </div>
+
+              <!-- Live Mini UI Preview Inside Card -->
+              <div class="px-4 pb-4 flex-1 flex flex-col">
+                <p class="text-[10px] uppercase tracking-[0.16em] text-gray-400 font-semibold mb-2">
+                  Mini UI Preview
+                </p>
+                <div
+                  class="rounded-xl p-3.5 flex-1 border"
+                  style="background-color: ${p.ui.bg}; border-color: ${p.ui.border};"
+                >
+                  <div
+                    class="rounded-lg p-3.5 border"
+                    style="background-color: ${p.ui.surface}; border-color: ${p.ui.border};"
+                  >
+                    <span
+                      class="inline-block px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wider font-bold mb-2"
+                      style="background-color: ${p.ui.tagBg}; color: ${p.ui.tagText};"
+                    >
+                      COOKING
+                    </span>
+                    <h3
+                      class="font-serif text-base font-semibold leading-snug"
+                      style="color: ${p.ui.primaryText};"
+                    >
+                      Crispy Herb-Roasted Potatoes
+                    </h3>
+                    <p
+                      class="text-xs mt-1.5 leading-relaxed"
+                      style="color: ${p.ui.secondaryText};"
+                    >
+                      Golden baby potatoes served over cool, garlicky Greek yogurt with fresh dill.
+                    </p>
+                    <hr
+                      class="my-3 border-0 border-t"
+                      style="border-color: ${p.ui.border};"
+                    />
+                    <button
+                      type="button"
+                      onclick="selectPalette('${p.id}', true)"
+                      class="px-3.5 py-1.5 rounded-full text-[11px] font-semibold cursor-pointer transition-opacity hover:opacity-90"
+                      style="background-color: ${p.ui.accent}; color: ${p.ui.accentText};"
+                    >
+                      Read Story
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Preview Full Layout Button -->
+              <div class="p-4 pt-0">
+                <button
+                  type="button"
+                  onclick="selectPalette('${p.id}', true)"
+                  class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                    isSelected
+                      ? 'bg-gray-900 text-white'
+                      : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
+                  }"
+                >
+                  ${isSelected ? '✓ Viewing Full Layout' : 'Preview Full Layout'}
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // Render quick switcher pills above full-width preview
+    function renderPreviewSwitcher() {
+      const switcher = document.getElementById('previewSwitcher');
+      switcher.innerHTML = palettes
+        .map((p) => {
+          const active = p.id === activePaletteId;
+          return `
+            <button
+              type="button"
+              onclick="selectPalette('${p.id}', false)"
+              class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                active
+                  ? 'bg-gray-900 text-white border-gray-900'
+                  : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-100'
+              }"
+            >
+              ${p.name}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    // Apply selected palette to the full-width live layout section
+    function applyLivePreview(palette) {
+      const u = palette.ui;
+      document.getElementById('activePaletteTitle').textContent = palette.name;
+
+      const canvas = document.getElementById('liveCanvas');
+      canvas.style.backgroundColor = u.bg;
+      canvas.style.color = u.primaryText;
+
+      const header = document.getElementById('liveHeader');
+      header.style.backgroundColor = u.surface;
+      header.style.borderColor = u.border;
+
+      document.getElementById('liveDot').style.backgroundColor = u.dot;
+      document.getElementById('liveWordmark').style.color = u.primaryText;
+      document.getElementById('liveNav').style.color = u.secondaryText;
+
+      const navCta = document.getElementById('liveNavCta');
+      navCta.style.backgroundColor = u.accent;
+      navCta.style.color = u.accentText;
+
+      const heroTag = document.getElementById('liveHeroTag');
+      heroTag.style.backgroundColor = u.tagBg;
+      heroTag.style.color = u.tagText;
+
+      document.getElementById('liveHeroHeading').style.color = u.primaryText;
+      document.getElementById('liveHeroCopy').style.color = u.secondaryText;
+
+      const primaryBtn = document.getElementById('livePrimaryBtn');
+      primaryBtn.style.backgroundColor = u.accent;
+      primaryBtn.style.color = u.accentText;
+
+      const secondaryBtn = document.getElementById('liveSecondaryBtn');
+      secondaryBtn.style.color = u.primaryText;
+      secondaryBtn.style.borderColor = u.border;
+      secondaryBtn.style.backgroundColor = 'transparent';
+
+      const recipeCard = document.getElementById('liveRecipeCard');
+      recipeCard.style.backgroundColor = u.surface;
+      recipeCard.style.borderColor = u.border;
+
+      const recipeTag = document.getElementById('liveRecipeTag');
+      recipeTag.style.backgroundColor = u.tagBg;
+      recipeTag.style.color = u.tagText;
+
+      document.getElementById('liveRecipeMeta').style.color = u.secondaryText;
+      document.getElementById('liveRecipeTitle').style.color = u.primaryText;
+      document.getElementById('liveRecipeBody').style.color = u.secondaryText;
+      document.getElementById('liveRecipeDivider').style.borderColor = u.border;
+      document.getElementById('liveIngredients').style.color = u.primaryText;
+
+      document.querySelectorAll('.live-check').forEach((el) => {
+        el.style.borderColor = u.secondaryText;
+        el.style.backgroundColor = u.bg;
+      });
+
+      const recipeBtn = document.getElementById('liveRecipeBtn');
+      recipeBtn.style.backgroundColor = u.accent;
+      recipeBtn.style.color = u.accentText;
+    }
+
+    // Select a palette and optionally scroll to full-width preview
+    function selectPalette(id, shouldScroll = false) {
+      activePaletteId = id;
+      const palette = palettes.find((p) => p.id === id);
+      if (!palette) return;
+
+      renderPaletteCards();
+      renderPreviewSwitcher();
+      applyLivePreview(palette);
+
+      if (shouldScroll) {
+        document.getElementById('livePreviewSection').scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      }
+    }
+
+    // Initial render
+    selectPalette(palettes[0].id, false);
+  </script>
+</body>
+</html>

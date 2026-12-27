@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — DillPickle Consulting</title>
+
+  <!-- Google Fonts: Playfair Display (headings), Inter (body/UI), Barlow Condensed (stacked wordmark) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FFFFFF',
+            lavenderMist: '#F6F5F9',
+            plumSlate: '#2B2536',
+            dustyIris: '#766A8C',
+            lilacGray: '#B8B1C7',
+            mauveMist: '#E1DDE8',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            condensed: ['"Barlow Condensed"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #2B2536;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html, body {
+      overflow-x: hidden;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-canvas text-plumSlate">
+
+  <!-- =================================================================
+       1. AIRY STICKY NAVIGATION BAR (5 ITEMS MAX + INSTAGRAM ICON)
+       ================================================================= -->
+  <header class="sticky top-0 z-40 bg-canvas/95 backdrop-blur-md border-b border-mauveMist">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+      <!-- Hand-drawn Coffee Mug SVG + Stacked Wordmark -->
+      <a href="index.html" class="flex items-center gap-2.5 group focus:outline-none" aria-label="DillPickle Consulting Home">
+        <svg class="w-10 h-10 shrink-0 text-plumSlate group-hover:text-dustyIris transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <!-- Steam wisps -->
+          <path d="M25 18c-1.5-2.5 1.5-4.5 0-7" stroke-width="2" />
+          <path d="M32 16c-1.5-2.5 1.5-4.5 0-7" stroke-width="2" />
+          <path d="M39 18c-1.5-2.5 1.5-4.5 0-7" stroke-width="2" />
+          <!-- Mug rim -->
+          <ellipse cx="30" cy="24" rx="13" ry="3.2" stroke-width="2.2" />
+          <!-- Mug body -->
+          <path d="M17 24c0 9 .8 18 2.2 24.5.4 1.8 1.9 3 3.7 3h14.2c1.8 0 3.3-1.2 3.7-3C42.2 42 43 33 43 24" stroke-width="2.2" />
+          <!-- Handle -->
+          <path d="M43 28.5c5.5-.2 9 2.5 9 7.2 0 4.8-3.8 7.8-9.5 7.5" stroke-width="2.2" />
+          <path d="M43 32.5c2.8 0 4.8 1.3 4.8 3.4 0 2.2-2 3.6-4.8 3.6" stroke-width="1.5" opacity="0.85" />
+          <!-- Saucer sketch line -->
+          <path d="M12 53c11 2.2 25 2.2 38 0" stroke-width="2.2" />
+        </svg>
+        <span class="flex flex-col leading-[0.88] uppercase text-plumSlate group-hover:text-dustyIris transition-colors font-condensed">
+          <span class="text-[20px] sm:text-[22px] font-medium tracking-[0.06em]">DillPickle</span>
+          <span class="text-[14px] sm:text-[15px] font-normal tracking-[0.14em] mt-0.5">Consulting</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation (5 items + Instagram icon) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm tracking-wide text-plumSlate/85 font-medium" aria-label="Main navigation">
+        <a href="index.html" class="hover:text-dustyIris transition-colors">Home</a>
+        <a href="index.html#journal" class="hover:text-dustyIris transition-colors">Journal</a>
+        <a href="index.html#photography" class="hover:text-dustyIris transition-colors">Photography</a>
+        <a href="about.html" class="hover:text-dustyIris transition-colors">About</a>
+        <a href="contact.html" class="text-dustyIris font-semibold border-b-2 border-dustyIris pb-0.5" aria-current="page">Contact</a>
+        <a
+          href="https://instagram.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+          class="ml-1 p-2 rounded-full text-plumSlate hover:bg-lavenderMist hover:text-dustyIris transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        class="md:hidden p-2.5 rounded-lg text-plumSlate hover:bg-lavenderMist transition-colors cursor-pointer"
+      >
+        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-canvas border-b border-mauveMist px-6 pb-6 pt-2">
+      <nav class="flex flex-col gap-4 text-base text-plumSlate">
+        <a href="index.html" class="mobile-nav-link py-1 hover:text-dustyIris">Home</a>
+        <a href="index.html#journal" class="mobile-nav-link py-1 hover:text-dustyIris">Journal</a>
+        <a href="index.html#photography" class="mobile-nav-link py-1 hover:text-dustyIris">Photography</a>
+        <a href="about.html" class="mobile-nav-link py-1 hover:text-dustyIris">About</a>
+        <a href="contact.html" class="mobile-nav-link py-1 text-dustyIris font-semibold" aria-current="page">Contact</a>
+        <a
+          href="https://instagram.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 pt-2 text-dustyIris font-medium"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          Instagram
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- =================================================================
+         2. EDITORIAL CONTACT HERO / INTRO
+         ================================================================= -->
+    <section class="border-b border-mauveMist bg-lavenderMist/50">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 py-16 sm:py-24 text-center">
+        <p class="text-xs uppercase tracking-[0.2em] text-dustyIris font-semibold mb-3">
+          Des Plaines, Illinois &middot; Get in Touch
+        </p>
+        <h1 class="font-serif text-4xl sm:text-5xl text-plumSlate font-medium leading-tight">
+          Say Hello
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-plumSlate/75 leading-relaxed max-w-2xl mx-auto">
+          Whether you have a question about a recipe, want to chat about a collaboration or small-business find, or are reaching out about photography—grab a cup of coffee and send us a note. We love hearing from you.
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. TWO-COLUMN SPLIT: CONTACT FORM (LEFT) & DETAILS CARD (RIGHT)
+         ================================================================= -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+        <!-- Left Column: Interactive Contact Form -->
+        <div class="lg:col-span-7">
+          <div class="mb-8">
+            <h2 class="font-serif text-2xl sm:text-3xl text-plumSlate font-medium">Send a Note</h2>
+            <p class="mt-2 text-sm text-plumSlate/70">
+              Fill out the form below and Jessica or Cedric will get back to you soon—usually within a couple of days.
+            </p>
+          </div>
+
+          <!--
+            FORMSPREE SETUP:
+            To receive real emails from this static GitHub Pages form:
+            1. Create a free form at https://formspree.io
+            2. Replace "https://formspree.io/f/YOUR_FORM_ID" below with your endpoint URL.
+          -->
+          <form
+            id="contactForm"
+            action="https://formspree.io/f/YOUR_FORM_ID"
+            method="POST"
+            novalidate
+            class="space-y-6"
+          >
+            <!-- Name & Email Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label for="nameInput" class="block text-xs uppercase tracking-[0.14em] text-dustyIris font-semibold mb-2">
+                  Your Name <span class="text-plumSlate">*</span>
+                </label>
+                <input
+                  id="nameInput"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="Jane Doe"
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-mauveMist text-plumSlate placeholder:text-lilacGray text-sm focus:outline-none focus:ring-2 focus:ring-dustyIris transition-shadow"
+                />
+                <p id="nameError" class="hidden mt-1.5 text-xs text-dustyIris font-medium">Please enter your name.</p>
+              </div>
+
+              <div>
+                <label for="emailInput" class="block text-xs uppercase tracking-[0.14em] text-dustyIris font-semibold mb-2">
+                  Email Address <span class="text-plumSlate">*</span>
+                </label>
+                <input
+                  id="emailInput"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-mauveMist text-plumSlate placeholder:text-lilacGray text-sm focus:outline-none focus:ring-2 focus:ring-dustyIris transition-shadow"
+                />
+                <p id="emailError" class="hidden mt-1.5 text-xs text-dustyIris font-medium">Please enter a valid email address.</p>
+              </div>
+            </div>
+
+            <!-- Subject / Topic Dropdown -->
+            <div>
+              <label for="topicInput" class="block text-xs uppercase tracking-[0.14em] text-dustyIris font-semibold mb-2">
+                Subject / Topic <span class="text-plumSlate">*</span>
+              </label>
+              <select
+                id="topicInput"
+                name="topic"
+                required
+                class="w-full px-4 py-3 rounded-xl bg-canvas border border-mauveMist text-plumSlate text-sm focus:outline-none focus:ring-2 focus:ring-dustyIris transition-shadow cursor-pointer"
+              >
+                <option value="General Hello">General Hello</option>
+                <option value="Collaboration & Brand Finds">Collaboration &amp; Brand Finds</option>
+                <option value="Photography Inquiry">Photography Inquiry</option>
+                <option value="Recipe Question">Recipe Question</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <!-- Message Textarea -->
+            <div>
+              <label for="messageInput" class="block text-xs uppercase tracking-[0.14em] text-dustyIris font-semibold mb-2">
+                Message <span class="text-plumSlate">*</span>
+              </label>
+              <textarea
+                id="messageInput"
+                name="message"
+                rows="6"
+                required
+                placeholder="Tell us what's on your mind..."
+                class="w-full px-4 py-3.5 rounded-xl bg-canvas border border-mauveMist text-plumSlate placeholder:text-lilacGray text-sm focus:outline-none focus:ring-2 focus:ring-dustyIris transition-shadow resize-y"
+              ></textarea>
+              <p id="messageError" class="hidden mt-1.5 text-xs text-dustyIris font-medium">Please write a short message before sending.</p>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
+              <button
+                type="submit"
+                class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-plumSlate text-canvas text-sm font-semibold hover:bg-dustyIris transition-colors shadow-sm cursor-pointer"
+              >
+                Send Message <span aria-hidden="true">&rarr;</span>
+              </button>
+              <span class="text-xs text-dustyIris">
+                We respect your privacy and never share your email.
+              </span>
+            </div>
+          </form>
+
+          <!-- Graceful Confirmation Message Preview -->
+          <div
+            id="formConfirmation"
+            class="hidden mt-8 rounded-2xl bg-lavenderMist border border-mauveMist p-6 sm:p-8 animate-fade-in"
+            role="status"
+          >
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 shrink-0 rounded-full bg-plumSlate text-canvas flex items-center justify-center text-lg">
+                &#10003;
+              </div>
+              <div>
+                <h3 class="font-serif text-xl text-plumSlate font-medium">Thanks for reaching out!</h3>
+                <p id="confirmationDetail" class="mt-2 text-sm text-plumSlate/80 leading-relaxed">
+                  Your note has been received in preview mode. Once you connect your Formspree endpoint URL, messages will go straight to <strong>info@dillpickleconsulting.com</strong>.
+                </p>
+                <button
+                  type="button"
+                  id="resetFormBtn"
+                  class="mt-4 text-xs uppercase tracking-[0.14em] text-dustyIris font-semibold hover:text-plumSlate underline underline-offset-4 cursor-pointer"
+                >
+                  Send another message
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Contact Details Card -->
+        <aside class="lg:col-span-5">
+          <div class="bg-lavenderMist border border-mauveMist rounded-2xl p-7 sm:p-9 space-y-8">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-dustyIris font-semibold mb-2">
+                Direct Contact
+              </p>
+              <h2 class="font-serif text-2xl text-plumSlate font-medium">
+                Let&rsquo;s Connect
+              </h2>
+            </div>
+
+            <div class="space-y-5 text-sm">
+              <!-- Email -->
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 shrink-0 rounded-full bg-canvas border border-mauveMist flex items-center justify-center text-dustyIris">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="block text-[11px] uppercase tracking-wider text-dustyIris font-semibold">Email</span>
+                  <a href="mailto:info@dillpickleconsulting.com" class="text-plumSlate font-medium hover:text-dustyIris transition-colors">
+                    info@dillpickleconsulting.com
+                  </a>
+                </div>
+              </div>
+
+              <!-- Phone -->
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 shrink-0 rounded-full bg-canvas border border-mauveMist flex items-center justify-center text-dustyIris">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.5 4.5a1 1 0 01-.5 1.21l-2.26 1.13a11.04 11.04 0 005.52 5.52l1.13-2.26a1 1 0 011.21-.5l4.5 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="block text-[11px] uppercase tracking-wider text-dustyIris font-semibold">Phone</span>
+                  <a href="tel:6086183455" class="text-plumSlate font-medium hover:text-dustyIris transition-colors">
+                    608-618-3455
+                  </a>
+                </div>
+              </div>
+
+              <!-- Location -->
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 shrink-0 rounded-full bg-canvas border border-mauveMist flex items-center justify-center text-dustyIris">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                    <circle cx="12" cy="11" r="3" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="block text-[11px] uppercase tracking-wider text-dustyIris font-semibold">Based In</span>
+                  <p class="text-plumSlate font-medium">Des Plaines, IL</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sister Site Note -->
+            <div class="pt-6 border-t border-mauveMist">
+              <p class="text-[11px] uppercase tracking-[0.16em] text-dustyIris font-semibold mb-1.5">
+                Sister Site
+              </p>
+              <p class="text-sm text-plumSlate/80 leading-relaxed">
+                Looking specifically for portrait or lifestyle photography sessions? Visit our sister site at
+                <a
+                  href="https://www.dillpicklephotography.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-dustyIris font-medium underline underline-offset-4 decoration-lilacGray hover:text-plumSlate transition-colors"
+                >
+                  dillpicklephotography.com
+                </a>.
+              </p>
+            </div>
+
+            <!-- Social Links Row -->
+            <div class="pt-6 border-t border-mauveMist">
+              <p class="text-[11px] uppercase tracking-[0.16em] text-dustyIris font-semibold mb-3">
+                Follow Along
+              </p>
+              <div class="flex flex-wrap items-center gap-4 text-sm font-medium">
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-dustyIris hover:text-plumSlate transition-colors"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                  Instagram
+                </a>
+                <a
+                  href="https://pinterest.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-dustyIris hover:text-plumSlate transition-colors"
+                >
+                  Pinterest
+                </a>
+                <a
+                  href="https://facebook.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-dustyIris hover:text-plumSlate transition-colors"
+                >
+                  Facebook
+                </a>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       4. FOOTER IN DEEP PLUM SLATE (#2B2536)
+       ================================================================= -->
+  <footer class="bg-plumSlate text-canvas py-16">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <!-- Brand Column -->
+      <div class="lg:col-span-2">
+        <a href="index.html" class="inline-flex items-center gap-3 text-canvas group focus:outline-none" aria-label="DillPickle Consulting Home">
+          <svg class="w-12 h-12 shrink-0 text-canvas group-hover:text-lilacGray transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M25 18c-1.5-2.5 1.5-4.5 0-7" stroke-width="2" />
+            <path d="M32 16c-1.5-2.5 1.5-4.5 0-7" stroke-width="2" />
+            <path d="M39 18c-1.5-2.5 1.5-4.5 0-7" stroke-width="2" />
+            <ellipse cx="30" cy="24" rx="13" ry="3.2" stroke-width="2.2" />
+            <path d="M17 24c0 9 .8 18 2.2 24.5.4 1.8 1.9 3 3.7 3h14.2c1.8 0 3.3-1.2 3.7-3C42.2 42 43 33 43 24" stroke-width="2.2" />
+            <path d="M43 28.5c5.5-.2 9 2.5 9 7.2 0 4.8-3.8 7.8-9.5 7.5" stroke-width="2.2" />
+            <path d="M43 32.5c2.8 0 4.8 1.3 4.8 3.4 0 2.2-2 3.6-4.8 3.6" stroke-width="1.5" opacity="0.85" />
+            <path d="M12 53c11 2.2 25 2.2 38 0" stroke-width="2.2" />
+          </svg>
+          <span class="flex flex-col leading-[0.88] uppercase text-canvas group-hover:text-lilacGray transition-colors font-condensed">
+            <span class="text-[24px] font-medium tracking-[0.06em]">DillPickle</span>
+            <span class="text-[16px] font-normal tracking-[0.14em] mt-0.5">Consulting</span>
+          </span>
+        </a>
+        <p class="mt-4 text-sm text-lilacGray max-w-sm leading-relaxed">
+          A modern lifestyle journal and photography publication by Jessica &amp; Cedric Elam. Stories, spaces, recipes, and everyday life with Taylor &amp; Toby.
+        </p>
+        <div class="mt-5">
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-sm text-canvas/90 hover:text-lilacGray transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            Follow on Instagram
+          </a>
+        </div>
+      </div>
+
+      <!-- Explore Column -->
+      <div>
+        <h3 class="text-xs uppercase tracking-[0.18em] text-lilacGray font-semibold mb-4">Explore</h3>
+        <ul class="space-y-2.5 text-sm text-canvas/85">
+          <li><a href="index.html" class="hover:text-lilacGray transition-colors">Home</a></li>
+          <li><a href="index.html#journal" class="hover:text-lilacGray transition-colors">Journal</a></li>
+          <li><a href="index.html#photography" class="hover:text-lilacGray transition-colors">Photography</a></li>
+          <li><a href="about.html" class="hover:text-lilacGray transition-colors">About</a></li>
+          <li><a href="contact.html" class="hover:text-lilacGray transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div>
+        <h3 class="text-xs uppercase tracking-[0.18em] text-lilacGray font-semibold mb-4">Contact</h3>
+        <ul class="space-y-2.5 text-sm text-canvas/85">
+          <li><a href="mailto:info@dillpickleconsulting.com" class="hover:text-lilacGray transition-colors">info@dillpickleconsulting.com</a></li>
+          <li><a href="tel:6086183455" class="hover:text-lilacGray transition-colors">608-618-3455</a></li>
+          <li>Des Plaines, IL</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 mt-12 pt-6 border-t border-canvas/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-lilacGray">
+      <p>&copy; <span id="yearSpan"></span> DillPickle Consulting. All rights reserved.</p>
+      <p>Made with warmth in Des Plaines, IL.</p>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       JAVASCRIPT: MOBILE MENU + CLIENT-SIDE FORM VALIDATION
+       ================================================================= -->
+  <script>
+    // Set current year in footer
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // Contact Form Validation & Graceful Confirmation Preview
+    const contactForm = document.getElementById('contactForm');
+    const nameInput = document.getElementById('nameInput');
+    const emailInput = document.getElementById('emailInput');
+    const topicInput = document.getElementById('topicInput');
+    const messageInput = document.getElementById('messageInput');
+
+    const nameError = document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+    const messageError = document.getElementById('messageError');
+
+    const formConfirmation = document.getElementById('formConfirmation');
+    const confirmationDetail = document.getElementById('confirmationDetail');
+    const resetFormBtn = document.getElementById('resetFormBtn');
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const nameVal = nameInput.value.trim();
+      const emailVal = emailInput.value.trim();
+      const topicVal = topicInput.value;
+      const messageVal = messageInput.value.trim();
+
+      let valid = true;
+
+      if (!nameVal) {
+        nameError.classList.remove('hidden');
+        valid = false;
+      } else {
+        nameError.classList.add('hidden');
+      }
+
+      if (!isValidEmail(emailVal)) {
+        emailError.classList.remove('hidden');
+        valid = false;
+      } else {
+        emailError.classList.add('hidden');
+      }
+
+      if (!messageVal) {
+        messageError.classList.remove('hidden');
+        valid = false;
+      } else {
+        messageError.classList.add('hidden');
+      }
+
+      if (!valid) return;
+
+      const actionUrl = contactForm.getAttribute('action') || '';
+      const isPlaceholder = actionUrl.includes('YOUR_FORM_ID');
+
+      // If user has plugged in a real Formspree endpoint, submit via fetch
+      if (!isPlaceholder && actionUrl.startsWith('https://')) {
+        try {
+          const response = await fetch(actionUrl, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: new FormData(contactForm),
+          });
+          if (!response.ok) throw new Error('Submission failed');
+          confirmationDetail.innerHTML = `Thanks, <strong>${nameVal}</strong>! Your message regarding <strong>${topicVal}</strong> has been sent to <strong>info@dillpickleconsulting.com</strong>.`;
+        } catch (err) {
+          confirmationDetail.innerHTML = `Thanks, <strong>${nameVal}</strong>! There was an issue reaching the form server—feel free to email us directly at <a href="mailto:info@dillpickleconsulting.com" class="underline text-dustyIris">info@dillpickleconsulting.com</a>.`;
+        }
+      } else {
+        // Preview mode message when Formspree endpoint hasn't been added yet
+        confirmationDetail.innerHTML = `Thanks, <strong>${nameVal}</strong>! Your note about <strong>${topicVal}</strong> passed validation in preview mode. Once you replace <code>YOUR_FORM_ID</code> with your Formspree endpoint URL, messages will go straight to <strong>info@dillpickleconsulting.com</strong>.`;
+      }
+
+      contactForm.classList.add('hidden');
+      formConfirmation.classList.remove('hidden');
+    });
+
+    resetFormBtn.addEventListener('click', () => {
+      contactForm.reset();
+      formConfirmation.classList.add('hidden');
+      contactForm.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

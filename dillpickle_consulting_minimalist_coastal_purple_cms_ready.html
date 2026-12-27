@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DillPickle Consulting — Lifestyle Journal & Photography</title>
+
+  <!-- Google Fonts: Playfair Display (headings), Inter (body/UI), Barlow Condensed (stacked wordmark) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FFFFFF',
+            lavenderMist: '#F6F5F9',
+            plumSlate: '#2B2536',
+            dustyIris: '#766A8C',
+            lilacGray: '#B8B1C7',
+            mauveMist: '#E1DDE8',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            condensed: ['"Barlow Condensed"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #2B2536;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html, body {
+      overflow-x: hidden;
+    }
+
+    /* Smooth hover zoom for editorial photography */
+    .img-zoom {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .img-zoom {
+      transform: scale(1.035);
+    }
+
+    /* Active pill state */
+    .pill-btn.active {
+      background-color: #2B2536;
+      color: #FFFFFF;
+      border-color: #2B2536;
+    }
+
+    /* Subtle fade-in for modals and dynamic renders */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+
+    /* Clean print styling so "Print Recipe" outputs only the recipe card */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #recipeCardSection, #recipeCardSection * {
+        visibility: visible;
+      }
+      #recipeCardSection {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: 1px solid #E1DDE8 !important;
+        background: #FFFFFF !important;
+        box-shadow: none !important;
+        padding: 24px !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-canvas text-plumSlate">
+
+  <!-- =================================================================
+       1. AIRY STICKY NAVIGATION BAR (5 ITEMS MAX + INSTAGRAM ICON)
+       ================================================================= -->
+  <header class="sticky top-0 z-40 bg-canvas/95 backdrop-blur-md border-b border-mauveMist">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+      <!-- Hand-drawn Coffee Mug SVG + Stacked Wordmark -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none" aria-label="DillPickle Consulting Home">
+        <svg class="w-10 h-10 shrink-0 text-plumSlate group-hover:text-dustyIris transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <!-- Steam wisps -->
+          <path d="M25 18c-1.5-2.5 1.5-4.5 0-7" stroke-width="2" />
+          <path d="M32 16c-1.5-2.5 1.5-4.5 0-7" stroke-width="2" />
+          <path d="M39 18c-1.5-2.5 1.5-4.5 0-7" stroke-width="2" />
+          <!-- Mug rim -->
+          <ellipse cx="30" cy="24" rx="13" ry="3.2" stroke-width="2.2" />
+          <!-- Mug body -->
+          <path d="M17 24c0 9 .8 18 2.2 24.5.4 1.8 1.9 3 3.7 3h14.2c1.8 0 3.3-1.2 3.7-3C42.2 42 43 33 43 24" stroke-width="2.2" />
+          <!-- Handle -->
+          <path d="M43 28.5c5.5-.2 9 2.5 9 7.2 0 4.8-3.8 7.8-9.5 7.5" stroke-width="2.2" />
+          <path d="M43 32.5c2.8 0 4.8 1.3 4.8 3.4 0 2.2-2 3.6-4.8 3.6" stroke-width="1.5" opacity="0.85" />
+          <!-- Saucer sketch line -->
+          <path d="M12 53c11 2.2 25 2.2 38 0" stroke-width="2.2" />
+        </svg>
+        <span class="flex flex-col leading-[0.88] uppercase text-plumSlate group-hover:text-dustyIris transition-colors font-condensed">
+          <span class="text-[20px] sm:text-[22px] font-medium tracking-[0.06em]">DillPickle</span>
+          <span class="text-[14px] sm:text-[15px] font-normal tracking-[0.14em] mt-0.5">Consulting</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation (5 items + Instagram icon) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm tracking-wide text-plumSlate/85 font-medium" aria-label="Main navigation">
+        <a href="#top" class="hover:text-dustyIris transition-colors">Home</a>
+        <a href="#journal" class="hover:text-dustyIris transition-colors">Journal</a>
+        <a href="#photography" class="hover:text-dustyIris transition-colors">Photography</a>
+        <a href="#about" class="hover:text-dustyIris transition-colors">About</a>
+        <a href="#contact" class="hover:text-dustyIris transition-colors">Contact</a>
+        <a
+          href="https://instagram.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+          class="ml-1 p-2 rounded-full text-plumSlate hover:bg-lavenderMist hover:text-dustyIris transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        class="md:hidden p-2.5 rounded-lg text-plumSlate hover:bg-lavenderMist transition-colors cursor-pointer"
+      >
+        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-canvas border-b border-mauveMist px-6 pb-6 pt-2">
+      <nav class="flex flex-col gap-4 text-base text-plumSlate">
+        <a href="#top" class="mobile-nav-link py-1 hover:text-dustyIris">Home</a>
+        <a href="#journal" class="mobile-nav-link py-1 hover:text-dustyIris">Journal</a>
+        <a href="#photography" class="mobile-nav-link py-1 hover:text-dustyIris">Photography</a>
+        <a href="#about" class="mobile-nav-link py-1 hover:text-dustyIris">About</a>
+        <a href="#contact" class="mobile-nav-link py-1 hover:text-dustyIris">Contact</a>
+        <a
+          href="https://instagram.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 pt-2 text-dustyIris font-medium"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          Instagram
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- =================================================================
+         2. FULL-BLEED EDITORIAL HERO SECTION
+         ================================================================= -->
+    <section class="relative w-full">
+      <div class="relative w-full h-[64vh] min-h-[440px] max-h-[680px] overflow-hidden bg-lavenderMist">
+        <img
+          src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=2000&q=80"
+          alt="Sunlit airy minimalist living space"
+          class="w-full h-full object-cover object-center"
+          onerror="this.src='https://placehold.co/1600x900/2B2536/FFFFFF?text=DillPickle+Consulting';"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-plumSlate/50 via-plumSlate/15 to-transparent"></div>
+      </div>
+
+      <!-- Overlapping Pure White Editorial Card -->
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 -mt-20 sm:-mt-28 relative z-10">
+        <div class="bg-canvas rounded-2xl shadow-sm border border-mauveMist px-7 py-9 sm:px-12 sm:py-12 text-center">
+          <p class="text-xs uppercase tracking-[0.2em] text-dustyIris font-semibold mb-3">
+            Des Plaines, Illinois &middot; Modern Lifestyle &amp; Photography
+          </p>
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.2] text-plumSlate font-medium max-w-2xl mx-auto">
+            Stories, spaces, recipes, and everyday photography by Jessica &amp; Cedric.
+          </h1>
+          <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href="#journal"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-plumSlate text-canvas text-sm font-medium hover:bg-dustyIris transition-colors shadow-sm"
+            >
+              Explore the Journal <span aria-hidden="true">&rarr;</span>
+            </a>
+            <button
+              id="heroRecipeBtn"
+              type="button"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-mauveMist bg-lavenderMist/70 text-plumSlate text-sm font-medium hover:border-dustyIris hover:text-dustyIris transition-colors cursor-pointer"
+            >
+              View Featured Recipe Card
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. FEATURED STORY SPLIT (60 / 40) — DYNAMICALLY POPULATED
+         ================================================================= -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-20 sm:pt-24 pb-16">
+      <div class="flex items-end justify-between border-b border-mauveMist pb-4 mb-10">
+        <h2 class="font-serif text-2xl sm:text-3xl text-plumSlate font-medium">Featured Stories</h2>
+        <a href="#journal" class="text-xs uppercase tracking-[0.15em] text-dustyIris hover:text-plumSlate transition-colors font-semibold">
+          All Entries &rarr;
+        </a>
+      </div>
+
+      <div id="featuredSplitContainer" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Populated by JavaScript from data/posts.json or FALLBACK_POSTS -->
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4. INTERACTIVE JOURNAL GRID & CATEGORY FILTERS
+         ================================================================= -->
+    <section id="journal" class="bg-lavenderMist border-y border-mauveMist py-20 sm:py-24 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs uppercase tracking-[0.2em] text-dustyIris font-semibold mb-2">The Journal</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-plumSlate font-medium">Browse by Category</h2>
+          <p class="text-plumSlate/70 mt-3 text-sm sm:text-base">
+            Filter stories across cooking, organization, design, travel, small business, and everyday life.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills (All, Cooking, Organization, Design, Travel, Small Business, Life) -->
+        <div id="journalFilterBar" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- 3-Column Post Grid -->
+        <div id="journalGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5. PHOTO JOURNAL STRIP & CURATED PHOTOGRAPHY LIGHTBOX
+         ================================================================= -->
+    <section id="photography" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-24 scroll-mt-20">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <p class="text-xs uppercase tracking-[0.2em] text-dustyIris font-semibold mb-2">Photo Journal</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-plumSlate font-medium">Selected Frames</h2>
+        <p class="text-sm sm:text-base text-plumSlate/70 mt-3">
+          Curated collections from everyday life in Des Plaines, slow travel, and our kitchen table. Click any photo to view full size.
+        </p>
+      </div>
+
+      <!-- Collection Filter Tabs -->
+      <div id="galleryFilterBar" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Borderless Masonry Gallery Grid -->
+      <div id="galleryGrid" class="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
+        <!-- Populated by JS from data/gallery.json or FALLBACK_GALLERY -->
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6. PERSONAL NOTE / FOUNDERS SPOTLIGHT
+         ================================================================= -->
+    <section id="about" class="border-t border-mauveMist py-20 sm:py-24 scroll-mt-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="md:col-span-5">
+          <div class="overflow-hidden rounded-2xl aspect-[4/5] bg-lavenderMist border border-mauveMist shadow-sm">
+            <img
+              src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80"
+              alt="Jessica and Cedric candid portrait"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/800x1000/F6F5F9/2B2536?text=Jessica+%26+Cedric';"
+            />
+          </div>
+        </div>
+
+        <div class="md:col-span-7">
+          <p class="text-xs uppercase tracking-[0.2em] text-dustyIris font-semibold mb-3">
+            Meet the Founders
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-plumSlate font-medium mb-5">
+            Hi, we&rsquo;re Jessica &amp; Cedric.
+          </h2>
+          <div class="space-y-4 text-plumSlate/80 leading-relaxed">
+            <p>
+              Welcome to <strong>DillPickle Consulting</strong>—our warm, editorial corner of the internet based in <strong>Des Plaines, IL</strong>.
+            </p>
+            <p>
+              What started as a lighthearted nod to giving honest everyday advice grew into a photo-first journal covering simple cooking, home organization, interior design, slow travel, and small-business finds.
+            </p>
+            <p>
+              Most weekends you&rsquo;ll find us brewing a slow pour-over, rearranging a bookshelf, testing a new recipe, or sharing sunbeams with our two cats, <strong>Taylor &amp; Toby</strong>.
+            </p>
+          </div>
+          <div class="mt-7 flex flex-wrap items-center gap-4">
+            <a
+              href="mailto:info@dillpickleconsulting.com"
+              class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-plumSlate text-canvas text-sm font-medium hover:bg-dustyIris transition-colors"
+            >
+              Say Hello
+            </a>
+            <span class="text-sm text-dustyIris italic font-serif">
+              &ldquo;Honest notes on real life, design &amp; cats.&rdquo;
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         7. NEWSLETTER SIGNUP BAND
+         ================================================================= -->
+    <section class="bg-lavenderMist border-t border-mauveMist py-20 sm:py-24">
+      <div class="max-w-3xl mx-auto px-5 sm:px-8 text-center">
+        <p class="text-xs uppercase tracking-[0.2em] text-dustyIris font-semibold mb-3">
+          The Monthly Dispatch
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-plumSlate font-medium leading-snug">
+          Occasional dispatches on what we&rsquo;re cooking, shooting, and organizing.
+        </h2>
+        <p class="mt-4 text-plumSlate/70 text-sm sm:text-base max-w-xl mx-auto">
+          No clutter, no spam—just a quiet note from Des Plaines when a new story or photo series goes live.
+        </p>
+
+        <form id="newsletterForm" class="mt-8 flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+          <input
+            id="newsletterEmail"
+            type="email"
+            required
+            placeholder="you@example.com"
+            aria-label="Email address"
+            class="flex-1 px-5 py-3.5 rounded-full bg-canvas border border-mauveMist text-plumSlate placeholder:text-lilacGray text-sm focus:outline-none focus:ring-2 focus:ring-dustyIris"
+          />
+          <button
+            type="submit"
+            class="px-7 py-3.5 rounded-full bg-plumSlate text-canvas text-sm font-semibold hover:bg-dustyIris transition-colors cursor-pointer"
+          >
+            Subscribe
+          </button>
+        </form>
+
+        <p id="newsletterMessage" class="mt-4 text-sm text-dustyIris font-medium hidden">
+          You&rsquo;re on the list! Thanks for reading along with us.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       8. FOOTER IN DEEP PLUM SLATE (#2B2536)
+       ================================================================= -->
+  <footer id="contact" class="bg-plumSlate text-canvas py-16 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <!-- Brand Column -->
+      <div class="lg:col-span-2">
+        <a href="#top" class="inline-flex items-center gap-3 text-canvas group focus:outline-none" aria-label="DillPickle Consulting Home">
+          <svg class="w-12 h-12 shrink-0 text-canvas group-hover:text-lilacGray transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M25 18c-1.5-2.5 1.5-4.5 0-7" stroke-width="2" />
+            <path d="M32 16c-1.5-2.5 1.5-4.5 0-7" stroke-width="2" />
+            <path d="M39 18c-1.5-2.5 1.5-4.5 0-7" stroke-width="2" />
+            <ellipse cx="30" cy="24" rx="13" ry="3.2" stroke-width="2.2" />
+            <path d="M17 24c0 9 .8 18 2.2 24.5.4 1.8 1.9 3 3.7 3h14.2c1.8 0 3.3-1.2 3.7-3C42.2 42 43 33 43 24" stroke-width="2.2" />
+            <path d="M43 28.5c5.5-.2 9 2.5 9 7.2 0 4.8-3.8 7.8-9.5 7.5" stroke-width="2.2" />
+            <path d="M43 32.5c2.8 0 4.8 1.3 4.8 3.4 0 2.2-2 3.6-4.8 3.6" stroke-width="1.5" opacity="0.85" />
+            <path d="M12 53c11 2.2 25 2.2 38 0" stroke-width="2.2" />
+          </svg>
+          <span class="flex flex-col leading-[0.88] uppercase text-canvas group-hover:text-lilacGray transition-colors font-condensed">
+            <span class="text-[24px] font-medium tracking-[0.06em]">DillPickle</span>
+            <span class="text-[16px] font-normal tracking-[0.14em] mt-0.5">Consulting</span>
+          </span>
+        </a>
+        <p class="mt-4 text-sm text-lilacGray max-w-sm leading-relaxed">
+          A modern lifestyle journal and photography publication by Jessica &amp; Cedric Elam. Stories, spaces, recipes, and everyday life with Taylor &amp; Toby.
+        </p>
+        <div class="mt-5">
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-sm text-canvas/90 hover:text-lilacGray transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            Follow on Instagram
+          </a>
+        </div>
+      </div>
+
+      <!-- Explore Column -->
+      <div>
+        <h3 class="text-xs uppercase tracking-[0.18em] text-lilacGray font-semibold mb-4">Explore</h3>
+        <ul class="space-y-2.5 text-sm text-canvas/85">
+          <li><a href="#top" class="hover:text-lilacGray transition-colors">Home</a></li>
+          <li><a href="#journal" class="hover:text-lilacGray transition-colors">Journal</a></li>
+          <li><a href="#photography" class="hover:text-lilacGray transition-colors">Photography</a></li>
+          <li><a href="#about" class="hover:text-lilacGray transition-colors">About</a></li>
+          <li><a href="#contact" class="hover:text-lilacGray transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div>
+        <h3 class="text-xs uppercase tracking-[0.18em] text-lilacGray font-semibold mb-4">Contact</h3>
+        <ul class="space-y-2.5 text-sm text-canvas/85">
+          <li><a href="mailto:info@dillpickleconsulting.com" class="hover:text-lilacGray transition-colors">info@dillpickleconsulting.com</a></li>
+          <li><a href="tel:6086183455" class="hover:text-lilacGray transition-colors">608-618-3455</a></li>
+          <li>Des Plaines, IL</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 mt-12 pt-6 border-t border-canvas/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-lilacGray">
+      <p>&copy; <span id="yearSpan"></span> DillPickle Consulting. All rights reserved.</p>
+      <p>Made with warmth in Des Plaines, IL.</p>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       ARTICLE READER MODAL (WITH INTERACTIVE PRINTABLE RECIPE CARD)
+       ================================================================= -->
+  <div
+    id="articleModal"
+    class="fixed inset-0 z-50 hidden bg-plumSlate/65 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-canvas rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-fade-in relative border border-mauveMist">
+      <button
+        type="button"
+        onclick="closeArticleModal()"
+        aria-label="Close article"
+        class="no-print sticky top-4 float-right mr-4 mt-4 z-10 w-10 h-10 rounded-full bg-canvas/95 border border-mauveMist text-plumSlate flex items-center justify-center hover:bg-plumSlate hover:text-canvas transition-colors shadow-sm cursor-pointer"
+      >
+        &times;
+      </button>
+      <div id="articleModalContent" class="clear-both">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       PHOTOGRAPHY LIGHTBOX MODAL
+       ================================================================= -->
+  <div
+    id="lightboxModal"
+    class="fixed inset-0 z-50 hidden bg-plumSlate/95 backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-8"
+    role="dialog"
+    aria-modal="true"
+  >
+    <button
+      type="button"
+      onclick="closeLightbox()"
+      aria-label="Close lightbox"
+      class="absolute top-5 right-5 w-11 h-11 rounded-full bg-canvas/10 text-canvas text-2xl flex items-center justify-center hover:bg-dustyIris transition-colors cursor-pointer"
+    >
+      &times;
+    </button>
+
+    <button
+      type="button"
+      onclick="navigateLightbox(-1)"
+      aria-label="Previous photo"
+      class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-canvas/10 text-canvas text-xl flex items-center justify-center hover:bg-dustyIris transition-colors cursor-pointer"
+    >
+      &larr;
+    </button>
+
+    <button
+      type="button"
+      onclick="navigateLightbox(1)"
+      aria-label="Next photo"
+      class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-canvas/10 text-canvas text-xl flex items-center justify-center hover:bg-dustyIris transition-colors cursor-pointer"
+    >
+      &rarr;
+    </button>
+
+    <div class="max-w-4xl w-full flex flex-col items-center animate-fade-in">
+      <img
+        id="lightboxImg"
+        src=""
+        alt=""
+        class="max-h-[74vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
+      />
+      <div class="mt-5 text-center text-canvas">
+        <p id="lightboxCollection" class="text-xs uppercase tracking-[0.2em] text-lilacGray font-semibold"></p>
+        <p id="lightboxTitle" class="font-serif text-xl sm:text-2xl mt-1"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       JAVASCRIPT: PAGES CMS FETCHING + FALLBACK DATA + INTERACTIVITY
+       ================================================================= -->
+  <script>
+    // Set current year in footer
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+    // -----------------------------------------------------------------
+    // 1. CATEGORIES & COLLECTIONS
+    // -----------------------------------------------------------------
+    const JOURNAL_CATEGORIES = [
+      'All',
+      'Cooking',
+      'Organization',
+      'Design',
+      'Travel',
+      'Small Business',
+      'Life'
+    ];
+
+    const GALLERY_COLLECTIONS = [
+      'All',
+      'Travel & Places',
+      'Food & Kitchen',
+      'Home & Details',
+      'Taylor & Toby',
+      'Portraits & Everyday'
+    ];
+
+    // -----------------------------------------------------------------
+    // 2. FALLBACK DATA (Matches exact Pages CMS schema for local preview)
+    // -----------------------------------------------------------------
+    const FALLBACK_POSTS = {
+      items: [
+        {
+          title: 'Roasted Veggies with Creamy Dill Sauce',
+          slug: 'roasted-veggies-creamy-dill-sauce',
+          date: '2026-12-21',
+          category: 'Cooking',
+          featured: true,
+          image: 'https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1400&q=80',
+          excerpt: 'An easy weeknight sheet-pan dinner paired with a bright, herby Greek yogurt and fresh dill sauce.',
+          body: '<p>This is one of our favorite go-to dinners in Des Plaines—simple ingredients, minimal cleanup, and plenty of leftovers for lunch the next day.</p><p>The secret to ultra-crisp edges is giving the halved baby potatoes plenty of breathing room on the sheet pan before roasting. While they sizzle, stir together the whipped dill sauce for a cool, tangy contrast.</p>',
+          recipe: {
+            title: 'Roasted Veggies with Creamy Dill Sauce',
+            prep_time: '15 mins',
+            cook_time: '25 mins',
+            servings: 4,
+            ingredient_groups: [
+              {
+                group_name: 'For the Roasted Veggies',
+                items: [
+                  '1 cup yellow onion, finely diced',
+                  '2 cups baby potatoes, halved',
+                  '2 tbsp olive oil',
+                  '1/2 tsp kosher salt',
+                  '1/4 tsp black pepper, freshly cracked'
+                ]
+              },
+              {
+                group_name: 'For the Dill Sauce',
+                items: [
+                  '1/2 cup Greek yogurt',
+                  '2 tbsp fresh dill, finely chopped',
+                  '1 tbsp lemon juice, freshly squeezed',
+                  '1 clove garlic, minced'
+                ]
+              }
+            ],
+            instructions: [
+              'Preheat oven to 425°F (220°C) and line a baking sheet with parchment paper.',
+              'Toss the yellow onion and baby potatoes with olive oil, salt, and black pepper. Spread in a single layer.',
+              'Roast for 25 minutes until golden and tender, tossing halfway through.',
+              'While the veggies roast, whisk together the Greek yogurt, fresh dill, lemon juice, and garlic in a small bowl.',
+              'Serve the warm veggies with a generous drizzle of creamy dill sauce.'
+            ]
+          }
+        },
+        {
+          title: 'Five Quiet Habits That Keep Our Kitchen Calm All Week',
+          slug: 'five-quiet-habits-calm-kitchen',
+          date: '2026-11-18',
+          category: 'Organization',
+          featured: false,
+          image: 'https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=900&q=80',
+          excerpt: 'Small evening resets, clear counters, and simple drawer dividers that make cooking feel inviting.',
+          body: '<p>A calm kitchen is not about magazine-perfect shelves—it is about making everyday tools easy to find and easy to put away.</p><p>Our favorite reset takes less than ten minutes after dinner: clear the prep zone, wipe the counters, hang a fresh linen towel, and set out two mugs for morning coffee.</p>'
+        },
+        {
+          title: 'A Slow 48 Hours Along the Michigan Coast',
+          slug: 'slow-48-hours-michigan-coast',
+          date: '2026-10-28',
+          category: 'Travel',
+          featured: false,
+          image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80',
+          excerpt: 'Skipping the packed itinerary for quiet shoreline mornings, roadside farm stands, and two rolls of 35mm.',
+          body: '<p>Sometimes the best trips are only a few hours from home. We packed a weekender bag, a thermos of coffee, and a single camera body for an unhurried loop along the lake.</p><p>Without a rigid schedule, we had time to linger at tiny bookstores, chase soft sunset light over the dunes, and shoot frames purely for the joy of slowing down.</p>'
+        },
+        {
+          title: 'Building a Creative Brand Without Losing Your Weekend',
+          slug: 'creative-brand-without-losing-weekend',
+          date: '2026-10-10',
+          category: 'Small Business',
+          featured: false,
+          image: 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=900&q=80',
+          excerpt: 'Lessons from organizing digital files, managing side projects, and keeping creative energy sustainable.',
+          body: '<p>Creative projects thrive on clear boundaries. One simple shift we made this year was setting aside a single 90-minute focus block for brainstorming, writing, and photo edits—then closing the laptop.</p><p>Simple systems, like named photo folders and a shared notes page, free up your brain to enjoy the work again.</p>'
+        },
+        {
+          title: 'Layering Soft Neutrals and Coastal Purple in a Cozy Corner',
+          slug: 'soft-neutrals-coastal-purple-corner',
+          date: '2026-09-22',
+          category: 'Design',
+          featured: false,
+          image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80',
+          excerpt: 'How muted lavender mist, natural linen, and warm wood tones brighten up smaller living spaces.',
+          body: '<p>You do not need a full renovation to change the mood of a room. Swapping in pale lilac-gray textiles, soft mauve accents, and crisp white frames brings instant calm without sacrificing warmth.</p>'
+        },
+        {
+          title: 'Life with Taylor & Toby: Our Two Creative Directors',
+          slug: 'life-with-taylor-and-toby',
+          date: '2026-09-05',
+          category: 'Life',
+          featured: false,
+          image: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80',
+          excerpt: 'Window light, patience, and photographing two cats who supervise every single desk project.',
+          body: '<p>No story on DillPickle Consulting is complete without mentioning Taylor and Toby. Whether we are styling a flat-lay or wrapping up emails, one of them is always supervising from the nearest patch of afternoon sunlight.</p>'
+        }
+      ]
+    };
+
+    const FALLBACK_GALLERY = {
+      photos: [
+        {
+          title: 'Saturday market herbs & linen',
+          collection: 'Food & Kitchen',
+          image: 'https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=1000&q=80'
+        },
+        {
+          title: 'Afternoon sunbeam patrol',
+          collection: 'Taylor & Toby',
+          image: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1000&q=80'
+        },
+        {
+          title: 'Morning light in the kitchen',
+          collection: 'Home & Details',
+          image: 'https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1000&q=80'
+        },
+        {
+          title: 'Chasing golden hour out west',
+          collection: 'Travel & Places',
+          image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1000&q=80'
+        },
+        {
+          title: 'Quiet Sunday pour-over',
+          collection: 'Food & Kitchen',
+          image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80'
+        },
+        {
+          title: 'Studio assistant on duty',
+          collection: 'Taylor & Toby',
+          image: 'https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=1000&q=80'
+        },
+        {
+          title: 'Shoreline morning calm',
+          collection: 'Travel & Places',
+          image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80'
+        },
+        {
+          title: 'Weekend portrait in natural light',
+          collection: 'Portraits & Everyday',
+          image: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1000&q=80'
+        }
+      ]
+    };
+
+    // -----------------------------------------------------------------
+    // 3. APP STATE
+    // -----------------------------------------------------------------
+    let allPosts = [];
+    let allPhotos = [];
+    let activeJournalCategory = 'All';
+    let activeGalleryCollection = 'All';
+    let filteredPhotos = [];
+    let activeLightboxIndex = 0;
+    let activeArticle = null;
+    let recipeMultiplier = 1;
+
+    // -----------------------------------------------------------------
+    // 4. HELPER UTILITIES (Dates, Safe Scaling for Recipe Ingredients)
+    // -----------------------------------------------------------------
+    function formatDate(dateStr) {
+      if (!dateStr) return '';
+      try {
+        const parsed = new Date(dateStr + 'T12:00:00');
+        return parsed.toLocaleDateString('en-US', {
+          month: 'long',
+          day: 'numeric',
+          year: 'numeric'
+        });
+      } catch (e) {
+        return dateStr;
+      }
+    }
+
+    /**
+     * Scales leading numbers and simple fractions in a Pages CMS ingredient string
+     * e.g. "1/2 cup Greek yogurt" * 2 -> "1 cup Greek yogurt"
+     *      "2 tbsp olive oil" * 2 -> "4 tbsp olive oil"
+     *      "1 1/2 lbs potatoes" * 2 -> "3 lbs potatoes"
+     */
+    function formatScaledAmount(value) {
+      const rounded = Math.round(value * 100) / 100;
+      if (Number.isInteger(rounded)) return String(rounded);
+      const fracMap = { 0.25: '1/4', 0.5: '1/2', 0.75: '3/4', 0.33: '1/3', 0.67: '2/3' };
+      const whole = Math.floor(rounded);
+      const frac = Math.round((rounded - whole) * 100) / 100;
+      if (fracMap[frac]) {
+        return whole > 0 ? `${whole} ${fracMap[frac]}` : fracMap[frac];
+      }
+      return String(rounded);
+    }
+
+    function scaleIngredientString(line, multiplier) {
+      if (multiplier === 1 || !line) return line;
+      // Match leading mixed number (e.g. "1 1/2"), fraction (e.g. "1/2"), or decimal/integer (e.g. "2" or "1.5")
+      const regex = /^\s*(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)(.*)$/;
+      const match = line.match(regex);
+      if (!match) return line;
+
+      const rawNum = match[1].trim();
+      const rest = match[2];
+      let numeric = 0;
+
+      if (rawNum.includes(' ')) {
+        const [w, f] = rawNum.split(/\s+/);
+        const [num, den] = f.split('/');
+        numeric = parseFloat(w) + parseFloat(num) / parseFloat(den);
+      } else if (rawNum.includes('/')) {
+        const [num, den] = rawNum.split('/');
+        numeric = parseFloat(num) / parseFloat(den);
+      } else {
+        numeric = parseFloat(rawNum);
+      }
+
+      if (Number.isNaN(numeric)) return line;
+      return `${formatScaledAmount(numeric * multiplier)}${rest}`;
+    }
+
+    // -----------------------------------------------------------------
+    // 5. LOAD CMS JSON WITH GRACEFUL FALLBACK
+    // -----------------------------------------------------------------
+    async function loadCMSData() {
+      // Load Posts
+      try {
+        const res = await fetch('data/posts.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('posts.json not found');
+        const json = await res.json();
+        if (Array.isArray(json.items) && json.items.length > 0) {
+          allPosts = json.items;
+          console.info('[DillPickle CMS] Loaded live posts from data/posts.json');
+        } else {
+          throw new Error('posts.json empty');
+        }
+      } catch (err) {
+        allPosts = FALLBACK_POSTS.items;
+        console.info('[DillPickle CMS] Using FALLBACK_POSTS (upload data/posts.json to go live).');
+      }
+
+      // Load Gallery
+      try {
+        const res = await fetch('data/gallery.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('gallery.json not found');
+        const json = await res.json();
+        if (Array.isArray(json.photos) && json.photos.length > 0) {
+          allPhotos = json.photos;
+          console.info('[DillPickle CMS] Loaded live gallery from data/gallery.json');
+        } else {
+          throw new Error('gallery.json empty');
+        }
+      } catch (err) {
+        allPhotos = FALLBACK_GALLERY.photos;
+        console.info('[DillPickle CMS] Using FALLBACK_GALLERY (upload data/gallery.json to go live).');
+      }
+
+      renderFeaturedSplit();
+      renderJournalFilters();
+      renderJournalGrid();
+      renderGalleryFilters();
+      renderGalleryGrid();
+      wireHeroRecipeButton();
+    }
+
+    // -----------------------------------------------------------------
+    // 6. RENDER FEATURED STORY SPLIT (60 / 40)
+    // -----------------------------------------------------------------
+    function renderFeaturedSplit() {
+      const container = document.getElementById('featuredSplitContainer');
+      if (!allPosts.length) {
+        container.innerHTML = '';
+        return;
+      }
+
+      const featuredIndex = Math.max(0, allPosts.findIndex((p) => p.featured));
+      const featured = allPosts[featuredIndex];
+      const others = allPosts.filter((_, i) => i !== featuredIndex).slice(0, 3);
+
+      const hasRecipe = Boolean(featured.recipe && featured.recipe.title);
+      const recipeMeta = hasRecipe
+        ? `Prep ${featured.recipe.prep_time || '—'} &middot; Cook ${featured.recipe.cook_time || '—'} &middot; Serves ${featured.recipe.servings || 4}`
+        : formatDate(featured.date);
+
+      container.innerHTML = `
+        <!-- Left 60% (7 cols): Flagship Story -->
+        <article
+          class="lg:col-span-7 group cursor-pointer"
+          onclick="openArticleBySlug('${featured.slug}')"
+        >
+          <div class="overflow-hidden rounded-2xl aspect-[4/3] sm:aspect-[16/11] bg-lavenderMist mb-5 border border-mauveMist/60">
+            <img
+              src="${featured.image}"
+              alt="${featured.title}"
+              class="w-full h-full object-cover img-zoom"
+              onerror="this.src='https://placehold.co/1200x800/F6F5F9/2B2536?text=DillPickle+Journal';"
+            />
+          </div>
+          <div class="flex flex-wrap items-center gap-3 mb-2.5">
+            <span class="px-3 py-1 rounded-full bg-lavenderMist border border-mauveMist text-dustyIris text-[11px] uppercase tracking-wider font-semibold">
+              ${featured.category}${hasRecipe ? ' &middot; Recipe' : ''}
+            </span>
+            <span class="text-xs text-dustyIris">${recipeMeta}</span>
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl text-plumSlate group-hover:text-dustyIris transition-colors leading-snug font-medium">
+            ${featured.title}
+          </h3>
+          <p class="mt-3 text-plumSlate/75 leading-relaxed max-w-2xl">
+            ${featured.excerpt || ''}
+          </p>
+          <div class="mt-5 flex flex-wrap items-center gap-4">
+            ${hasRecipe ? `
+              <button
+                type="button"
+                onclick="event.stopPropagation(); openArticleBySlug('${featured.slug}', true)"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-plumSlate text-canvas text-xs sm:text-sm font-medium hover:bg-dustyIris transition-colors cursor-pointer"
+              >
+                Jump to Recipe &darr;
+              </button>
+            ` : ''}
+            <button
+              type="button"
+              onclick="event.stopPropagation(); openArticleBySlug('${featured.slug}')"
+              class="text-sm font-medium text-dustyIris hover:text-plumSlate underline underline-offset-4 decoration-lilacGray transition-colors cursor-pointer"
+            >
+              Read Story &rarr;
+            </button>
+          </div>
+        </article>
+
+        <!-- Right 40% (5 cols): Up to 3 Stacked Recent Posts -->
+        <div class="lg:col-span-5 flex flex-col divide-y divide-mauveMist">
+          ${others.map((post) => `
+            <article
+              class="group cursor-pointer flex gap-5 py-6 first:pt-0 last:pb-0"
+              onclick="openArticleBySlug('${post.slug}')"
+            >
+              <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 overflow-hidden rounded-xl bg-lavenderMist border border-mauveMist/60">
+                <img
+                  src="${post.image}"
+                  alt="${post.title}"
+                  class="w-full h-full object-cover img-zoom"
+                  onerror="this.src='https://placehold.co/400x400/F6F5F9/2B2536?text=Journal';"
+                />
+              </div>
+              <div class="flex flex-col justify-center">
+                <span class="text-[11px] uppercase tracking-wider text-dustyIris font-semibold mb-1.5">
+                  ${post.category}
+                </span>
+                <h3 class="font-serif text-lg sm:text-xl text-plumSlate group-hover:text-dustyIris transition-colors leading-snug font-medium">
+                  ${post.title}
+                </h3>
+                <span class="text-xs text-dustyIris/80 mt-2">${formatDate(post.date)}</span>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function wireHeroRecipeButton() {
+      const btn = document.getElementById('heroRecipeBtn');
+      const recipePost = allPosts.find((p) => p.recipe && p.recipe.title) || allPosts[0];
+      if (!recipePost) {
+        btn.classList.add('hidden');
+        return;
+      }
+      btn.onclick = () => openArticleBySlug(recipePost.slug, Boolean(recipePost.recipe));
+    }
+
+    // -----------------------------------------------------------------
+    // 7. RENDER JOURNAL FILTERS & 3-COLUMN GRID
+    // -----------------------------------------------------------------
+    function renderJournalFilters() {
+      const bar = document.getElementById('journalFilterBar');
+      bar.innerHTML = JOURNAL_CATEGORIES.map((cat) => `
+        <button
+          type="button"
+          onclick="setJournalCategory('${cat}')"
+          class="pill-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-mauveMist bg-canvas text-plumSlate hover:border-dustyIris cursor-pointer ${cat === activeJournalCategory ? 'active' : ''}"
+        >
+          ${cat}
+        </button>
+      `).join('');
+    }
+
+    function setJournalCategory(category) {
+      activeJournalCategory = category;
+      renderJournalFilters();
+      renderJournalGrid();
+    }
+
+    function renderJournalGrid() {
+      const grid = document.getElementById('journalGrid');
+      const filtered = activeJournalCategory === 'All'
+        ? allPosts
+        : allPosts.filter((p) => p.category === activeJournalCategory);
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 text-dustyIris text-sm">
+            No posts in "${activeJournalCategory}" yet—check back soon!
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((post) => `
+        <article
+          class="group cursor-pointer flex flex-col bg-canvas rounded-2xl border border-mauveMist overflow-hidden animate-fade-in transition-shadow hover:shadow-md"
+          onclick="openArticleBySlug('${post.slug}')"
+        >
+          <div class="overflow-hidden aspect-[4/3] bg-lavenderMist">
+            <img
+              src="${post.image}"
+              alt="${post.title}"
+              class="w-full h-full object-cover img-zoom"
+              onerror="this.src='https://placehold.co/800x600/F6F5F9/2B2536?text=DillPickle';"
+            />
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-wider mb-2.5">
+              <span class="text-dustyIris font-semibold">${post.category}</span>
+              <span class="text-dustyIris/75">${formatDate(post.date)}</span>
+            </div>
+            <h3 class="font-serif text-xl text-plumSlate group-hover:text-dustyIris transition-colors leading-snug mb-2 font-medium">
+              ${post.title}
+            </h3>
+            <p class="text-sm text-plumSlate/70 leading-relaxed flex-1">
+              ${post.excerpt || ''}
+            </p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------------
+    // 8. RENDER PHOTOGRAPHY FILTERS, GALLERY GRID & LIGHTBOX
+    // -----------------------------------------------------------------
+    function renderGalleryFilters() {
+      const bar = document.getElementById('galleryFilterBar');
+      bar.innerHTML = GALLERY_COLLECTIONS.map((col) => `
+        <button
+          type="button"
+          onclick="setGalleryCollection('${col.replace(/'/g, "\\'")}')"
+          class="pill-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-mauveMist bg-lavenderMist/60 text-plumSlate hover:border-dustyIris cursor-pointer ${col === activeGalleryCollection ? 'active' : ''}"
+        >
+          ${col}
+        </button>
+      `).join('');
+    }
+
+    function setGalleryCollection(collection) {
+      activeGalleryCollection = collection;
+      renderGalleryFilters();
+      renderGalleryGrid();
+    }
+
+    function renderGalleryGrid() {
+      const grid = document.getElementById('galleryGrid');
+      filteredPhotos = activeGalleryCollection === 'All'
+        ? allPhotos
+        : allPhotos.filter((p) => p.collection === activeGalleryCollection);
+
+      if (!filteredPhotos.length) {
+        grid.innerHTML = `
+          <div class="text-center py-10 text-dustyIris text-sm">
+            No photos in "${activeGalleryCollection}" yet.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filteredPhotos.map((photo, idx) => `
+        <figure
+          class="break-inside-avoid group relative overflow-hidden rounded-2xl cursor-pointer bg-lavenderMist animate-fade-in"
+          onclick="openLightbox(${idx})"
+        >
+          <img
+            src="${photo.image}"
+            alt="${photo.title}"
+            loading="lazy"
+            class="w-full h-auto object-cover img-zoom"
+            onerror="this.src='https://placehold.co/800x600/F6F5F9/2B2536?text=Photography';"
+          />
+          <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-plumSlate/80 to-transparent text-canvas opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <span class="text-[11px] uppercase tracking-wider text-lilacGray font-semibold block">${photo.collection}</span>
+            <span class="font-serif text-base">${photo.title}</span>
+          </figcaption>
+        </figure>
+      `).join('');
+    }
+
+    const lightboxModal = document.getElementById('lightboxModal');
+    function openLightbox(index) {
+      if (!filteredPhotos.length) return;
+      activeLightboxIndex = index;
+      updateLightbox();
+      lightboxModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateLightbox() {
+      const photo = filteredPhotos[activeLightboxIndex];
+      document.getElementById('lightboxImg').src = photo.image;
+      document.getElementById('lightboxImg').alt = photo.title;
+      document.getElementById('lightboxCollection').textContent = photo.collection;
+      document.getElementById('lightboxTitle').textContent = photo.title;
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function navigateLightbox(dir) {
+      if (!filteredPhotos.length) return;
+      activeLightboxIndex = (activeLightboxIndex + dir + filteredPhotos.length) % filteredPhotos.length;
+      updateLightbox();
+    }
+
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    // -----------------------------------------------------------------
+    // 9. ARTICLE MODAL & INTERACTIVE PRINTABLE RECIPE CARD
+    // -----------------------------------------------------------------
+    const articleModal = document.getElementById('articleModal');
+    const articleModalContent = document.getElementById('articleModalContent');
+
+    function buildRecipeCardHTML(recipe, mult = 1) {
+      const baseServings = Number(recipe.servings) || 4;
+      const groups = Array.isArray(recipe.ingredient_groups) ? recipe.ingredient_groups : [];
+      const instructions = Array.isArray(recipe.instructions) ? recipe.instructions : [];
+
+      return `
+        <div id="recipeCardSection" class="mt-8 rounded-2xl border-2 border-mauveMist bg-lavenderMist p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-mauveMist pb-5">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.2em] text-dustyIris font-semibold">Recipe Card</span>
+              <h3 class="font-serif text-2xl text-plumSlate mt-1 leading-snug font-medium">${recipe.title || activeArticle.title}</h3>
+            </div>
+            <button
+              type="button"
+              onclick="window.print()"
+              class="no-print shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-mauveMist bg-canvas text-plumSlate text-xs font-semibold hover:bg-plumSlate hover:text-canvas transition-colors cursor-pointer"
+            >
+              Print Recipe
+            </button>
+          </div>
+
+          <!-- Meta Bar & 1x/2x Multiplier -->
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-4 bg-canvas rounded-xl px-4 py-3 border border-mauveMist text-xs sm:text-sm">
+            <div class="flex flex-wrap items-center gap-5">
+              <div>
+                <span class="text-dustyIris block text-[11px] uppercase tracking-wider">Prep</span>
+                <span class="font-semibold text-plumSlate">${recipe.prep_time || '—'}</span>
+              </div>
+              <div>
+                <span class="text-dustyIris block text-[11px] uppercase tracking-wider">Cook</span>
+                <span class="font-semibold text-plumSlate">${recipe.cook_time || '—'}</span>
+              </div>
+              <div>
+                <span class="text-dustyIris block text-[11px] uppercase tracking-wider">Servings</span>
+                <span class="font-semibold text-plumSlate">${baseServings * mult}</span>
+              </div>
+            </div>
+
+            <div class="no-print inline-flex items-center rounded-full bg-lavenderMist p-1 border border-mauveMist">
+              <button
+                type="button"
+                onclick="setRecipeMultiplier(1)"
+                class="px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${mult === 1 ? 'bg-plumSlate text-canvas' : 'text-dustyIris hover:text-plumSlate'}"
+              >1x</button>
+              <button
+                type="button"
+                onclick="setRecipeMultiplier(2)"
+                class="px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${mult === 2 ? 'bg-plumSlate text-canvas' : 'text-dustyIris hover:text-plumSlate'}"
+              >2x</button>
+            </div>
+          </div>
+
+          <!-- Grouped Ingredients -->
+          <div class="mt-7">
+            <h4 class="font-serif text-lg text-plumSlate font-medium mb-4">Ingredients</h4>
+            <div class="space-y-6">
+              ${groups.map((group) => `
+                <div>
+                  <h5 class="text-xs uppercase tracking-[0.15em] text-dustyIris font-semibold mb-3">${group.group_name}</h5>
+                  <ul class="space-y-2.5">
+                    ${(group.items || []).map((itemLine) => `
+                      <li>
+                        <label class="flex items-start gap-3 cursor-pointer select-none">
+                          <input
+                            type="checkbox"
+                            class="mt-1 h-4 w-4 rounded border-mauveMist accent-[#2B2536] cursor-pointer"
+                            onchange="this.nextElementSibling.classList.toggle('line-through', this.checked); this.nextElementSibling.classList.toggle('text-lilacGray', this.checked);"
+                          />
+                          <span class="text-sm sm:text-[15px] text-plumSlate leading-snug transition-colors">
+                            ${scaleIngredientString(itemLine, mult)}
+                          </span>
+                        </label>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Instructions -->
+          <div class="mt-8 pt-6 border-t border-mauveMist">
+            <h4 class="font-serif text-lg text-plumSlate font-medium mb-4">Instructions</h4>
+            <ol class="space-y-4">
+              ${instructions.map((step, i) => `
+                <li class="flex gap-3.5 text-sm sm:text-[15px] text-plumSlate/90 leading-relaxed">
+                  <span class="shrink-0 w-6 h-6 rounded-full bg-plumSlate text-canvas text-xs font-semibold flex items-center justify-center mt-0.5">${i + 1}</span>
+                  <span>${step}</span>
+                </li>
+              `).join('')}
+            </ol>
+          </div>
+        </div>
+      `;
+    }
+
+    function setRecipeMultiplier(mult) {
+      if (!activeArticle || !activeArticle.recipe) return;
+      recipeMultiplier = mult;
+      const el = document.getElementById('recipeCardSection');
+      if (el) el.outerHTML = buildRecipeCardHTML(activeArticle.recipe, mult);
+    }
+
+    function openArticleBySlug(slug, scrollToRecipe = false) {
+      const post = allPosts.find((p) => p.slug === slug);
+      if (!post) return;
+      activeArticle = post;
+      recipeMultiplier = 1;
+
+      const hasRecipe = Boolean(post.recipe && post.recipe.title);
+      const jumpBtn = hasRecipe ? `
+        <button
+          type="button"
+          onclick="document.getElementById('recipeCardSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' })"
+          class="no-print mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-lavenderMist border border-mauveMist text-plumSlate text-xs font-semibold hover:bg-plumSlate hover:text-canvas transition-colors cursor-pointer"
+        >
+          Jump to Recipe &darr;
+        </button>
+      ` : '';
+
+      articleModalContent.innerHTML = `
+        <img
+          src="${post.image}"
+          alt="${post.title}"
+          class="no-print w-full h-64 sm:h-80 object-cover rounded-t-2xl"
+          onerror="this.src='https://placehold.co/1200x700/F6F5F9/2B2536?text=DillPickle+Journal';"
+        />
+        <div class="p-6 sm:p-10">
+          <div class="no-print flex items-center gap-3 text-xs uppercase tracking-wider mb-3">
+            <span class="text-dustyIris font-semibold">${post.category}</span>
+            <span class="text-dustyIris/75">&middot; ${formatDate(post.date)}</span>
+          </div>
+          <h2 class="no-print font-serif text-2xl sm:text-3xl text-plumSlate leading-snug font-medium mb-4">
+            ${post.title}
+          </h2>
+          ${jumpBtn}
+          <div class="no-print space-y-4 text-plumSlate/85 leading-relaxed text-[15px] sm:text-base">
+            ${post.body || `<p>${post.excerpt || ''}</p>`}
+          </div>
+          ${hasRecipe ? buildRecipeCardHTML(post.recipe, 1) : ''}
+          <div class="no-print mt-8 pt-6 border-t border-mauveMist flex items-center justify-between">
+            <span class="text-xs text-dustyIris">Written by Jessica &amp; Cedric</span>
+            <button
+              type="button"
+              onclick="closeArticleModal()"
+              class="text-sm font-medium text-plumSlate hover:text-dustyIris transition-colors cursor-pointer"
+            >
+              Back to Journal
+            </button>
+          </div>
+        </div>
+      `;
+
+      articleModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      if (scrollToRecipe && hasRecipe) {
+        setTimeout(() => {
+          document.getElementById('recipeCardSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      }
+    }
+
+    function closeArticleModal() {
+      articleModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    articleModal.addEventListener('click', (e) => {
+      if (e.target === articleModal) closeArticleModal();
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeArticleModal();
+        closeLightbox();
+      } else if (!lightboxModal.classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+      }
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // Newsletter Signup Handler
+    const newsletterForm = document.getElementById('newsletterForm');
+    const newsletterEmail = document.getElementById('newsletterEmail');
+    const newsletterMessage = document.getElementById('newsletterMessage');
+
+    newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!newsletterEmail.value.trim()) return;
+      newsletterMessage.classList.remove('hidden');
+      newsletterEmail.value = '';
+    });
+
+    // Boot CMS Data Loader
+    loadCMSData();
+  </script>
+</body>
+</html>

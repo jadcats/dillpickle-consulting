@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — DillPickle Consulting</title>
+
+  <!-- Google Fonts: Playfair Display (headings), Inter (body/UI), Barlow Condensed (stacked wordmark) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FFFFFF',
+            lavenderMist: '#F6F5F9',
+            plumSlate: '#2B2536',
+            dustyIris: '#766A8C',
+            lilacGray: '#B8B1C7',
+            mauveMist: '#E1DDE8',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            condensed: ['"Barlow Condensed"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #2B2536;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html, body {
+      overflow-x: hidden;
+    }
+
+    .img-zoom {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .img-zoom {
+      transform: scale(1.03);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-canvas text-plumSlate">
+
+  <!-- =================================================================
+       1. AIRY STICKY NAVIGATION BAR (5 ITEMS MAX + INSTAGRAM ICON)
+       ================================================================= -->
+  <header class="sticky top-0 z-40 bg-canvas/95 backdrop-blur-md border-b border-mauveMist">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+      <!-- Hand-drawn Coffee Mug SVG + Stacked Wordmark -->
+      <a href="index.html" class="flex items-center gap-2.5 group focus:outline-none" aria-label="DillPickle Consulting Home">
+        <svg class="w-10 h-10 shrink-0 text-plumSlate group-hover:text-dustyIris transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <!-- Steam wisps -->
+          <path d="M25 18c-1.5-2.5 1.5-4.5 0-7" stroke-width="2" />
+          <path d="M32 16c-1.5-2.5 1.5-4.5 0-7" stroke-width="2" />
+          <path d="M39 18c-1.5-2.5 1.5-4.5 0-7" stroke-width="2" />
+          <!-- Mug rim -->
+          <ellipse cx="30" cy="24" rx="13" ry="3.2" stroke-width="2.2" />
+          <!-- Mug body -->
+          <path d="M17 24c0 9 .8 18 2.2 24.5.4 1.8 1.9 3 3.7 3h14.2c1.8 0 3.3-1.2 3.7-3C42.2 42 43 33 43 24" stroke-width="2.2" />
+          <!-- Handle -->
+          <path d="M43 28.5c5.5-.2 9 2.5 9 7.2 0 4.8-3.8 7.8-9.5 7.5" stroke-width="2.2" />
+          <path d="M43 32.5c2.8 0 4.8 1.3 4.8 3.4 0 2.2-2 3.6-4.8 3.6" stroke-width="1.5" opacity="0.85" />
+          <!-- Saucer sketch line -->
+          <path d="M12 53c11 2.2 25 2.2 38 0" stroke-width="2.2" />
+        </svg>
+        <span class="flex flex-col leading-[0.88] uppercase text-plumSlate group-hover:text-dustyIris transition-colors font-condensed">
+          <span class="text-[20px] sm:text-[22px] font-medium tracking-[0.06em]">DillPickle</span>
+          <span class="text-[14px] sm:text-[15px] font-normal tracking-[0.14em] mt-0.5">Consulting</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation (5 items + Instagram icon) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm tracking-wide text-plumSlate/85 font-medium" aria-label="Main navigation">
+        <a href="index.html" class="hover:text-dustyIris transition-colors">Home</a>
+        <a href="index.html#journal" class="hover:text-dustyIris transition-colors">Journal</a>
+        <a href="index.html#photography" class="hover:text-dustyIris transition-colors">Photography</a>
+        <a href="about.html" class="text-dustyIris font-semibold border-b-2 border-dustyIris pb-0.5" aria-current="page">About</a>
+        <a href="contact.html" class="hover:text-dustyIris transition-colors">Contact</a>
+        <a
+          href="https://instagram.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+          class="ml-1 p-2 rounded-full text-plumSlate hover:bg-lavenderMist hover:text-dustyIris transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        class="md:hidden p-2.5 rounded-lg text-plumSlate hover:bg-lavenderMist transition-colors cursor-pointer"
+      >
+        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-canvas border-b border-mauveMist px-6 pb-6 pt-2">
+      <nav class="flex flex-col gap-4 text-base text-plumSlate">
+        <a href="index.html" class="mobile-nav-link py-1 hover:text-dustyIris">Home</a>
+        <a href="index.html#journal" class="mobile-nav-link py-1 hover:text-dustyIris">Journal</a>
+        <a href="index.html#photography" class="mobile-nav-link py-1 hover:text-dustyIris">Photography</a>
+        <a href="about.html" class="mobile-nav-link py-1 text-dustyIris font-semibold" aria-current="page">About</a>
+        <a href="contact.html" class="mobile-nav-link py-1 hover:text-dustyIris">Contact</a>
+        <a
+          href="https://instagram.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 pt-2 text-dustyIris font-medium"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          Instagram
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- =================================================================
+         2. EDITORIAL PAGE HERO
+         ================================================================= -->
+    <section class="border-b border-mauveMist bg-canvas">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 py-16 sm:py-24 text-center animate-fade-in">
+        <p class="text-xs uppercase tracking-[0.2em] text-dustyIris font-semibold mb-4">
+          Our Story
+        </p>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.25rem] leading-[1.16] text-plumSlate font-medium">
+          Life, good food, and honest photography from Des Plaines, IL.
+        </h1>
+        <p class="mt-6 text-base sm:text-lg text-plumSlate/75 leading-relaxed max-w-2xl mx-auto">
+          Welcome to our quiet corner of the internet. We&rsquo;re <strong class="text-plumSlate font-semibold">Jessica (Dilling) Elam</strong> and <strong class="text-plumSlate font-semibold">Cedric Elam</strong>—sharing the simple recipes, thoughtful spaces, weekend travels, and everyday frames that make home feel like home.
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. FOUNDERS STORY SPLIT (60 / 40)
+         ================================================================= -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <!-- Left: Candid Editorial Portrait Frame -->
+        <figure class="lg:col-span-7 group">
+          <div class="bg-lavenderMist border border-mauveMist rounded-2xl p-3 sm:p-4 shadow-sm">
+            <div class="overflow-hidden rounded-xl aspect-[4/3] bg-mauveMist/40">
+              <img
+                src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=80"
+                alt="Two morning coffee mugs on a sunlit wooden table"
+                class="w-full h-full object-cover img-zoom"
+                onerror="this.src='https://placehold.co/1200x900/F6F5F9/2B2536?text=Jessica+%26+Cedric';"
+              />
+            </div>
+          </div>
+          <figcaption class="mt-3 text-xs uppercase tracking-[0.12em] text-dustyIris text-center sm:text-left">
+            Slow mornings, fresh coffee &amp; Des Plaines, IL &mdash; swap in your favorite couple portrait here
+          </figcaption>
+        </figure>
+
+        <!-- Right: Warm Magazine-Style Founders Bio -->
+        <div class="lg:col-span-5">
+          <p class="text-xs uppercase tracking-[0.18em] text-dustyIris font-semibold mb-3">
+            Jessica &amp; Cedric
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-plumSlate font-medium leading-snug mb-6">
+            A real-life journal built for curiosity, comfort, and detail.
+          </h2>
+          <div class="space-y-4 text-plumSlate/80 leading-relaxed text-[15px] sm:text-base">
+            <p>
+              We started <strong>DillPickle Consulting</strong> as a place to gather everything we genuinely love talking about: reliable weeknight recipes, calm home organization, approachable interior design, unhurried road trips, and the small businesses we happily recommend to friends.
+            </p>
+            <p>
+              Photography runs through all of it. Whether we&rsquo;re documenting a lakefront sunset or a bowl of roasted veggies straight out of the oven, we believe the best moments are the honest, natural-light ones—never over-staged or overly complicated.
+            </p>
+            <p>
+              Looking specifically for portrait or lifestyle photography sessions? You can also visit our sister site,
+              <a
+                href="https://www.dillpicklephotography.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-dustyIris font-medium underline underline-offset-4 decoration-lilacGray hover:text-plumSlate transition-colors"
+              >
+                DillPickle Photography
+              </a>.
+            </p>
+          </div>
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href="index.html#journal"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-plumSlate text-canvas text-sm font-medium hover:bg-dustyIris transition-colors shadow-sm"
+            >
+              Read the Journal <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a
+              href="contact.html"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-mauveMist bg-lavenderMist/70 text-plumSlate text-sm font-medium hover:border-dustyIris hover:text-dustyIris transition-colors"
+            >
+              Say Hello
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4. PLAYFUL CALLOUT BAND — "WHY 'DILL PICKLE CONSULTING'?"
+         ================================================================= -->
+    <section class="bg-lavenderMist border-y border-mauveMist py-20 sm:py-24">
+      <div class="max-w-3xl mx-auto px-5 sm:px-8 text-center">
+        <p class="text-xs uppercase tracking-[0.2em] text-dustyIris font-semibold mb-4">
+          Why &ldquo;Dill Pickle Consulting&rdquo;?
+        </p>
+        <blockquote class="font-serif italic text-2xl sm:text-3xl lg:text-[2.1rem] text-plumSlate leading-[1.4]">
+          &ldquo;We never set out to be a corporate consulting firm—we just wanted a warm, lighthearted place to share honest, real-life advice over a cup of coffee.&rdquo;
+        </blockquote>
+        <div class="w-16 h-px bg-lilacGray mx-auto my-7"></div>
+        <p class="text-sm sm:text-base text-plumSlate/80 leading-relaxed max-w-2xl mx-auto">
+          The name is a playful nod to Jessica&rsquo;s maiden name (<strong>Dilling</strong>) paired with our belief that the best recommendations come from real people who actually tried the recipe, organized the pantry, packed the camera bag, and lived in the space. No jargon, no stiff corporate energy—just thoughtful notes from our table to yours.
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5. TAYLOR & TOBY MINI-SECTION
+         ================================================================= -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-24">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-xs uppercase tracking-[0.2em] text-dustyIris font-semibold mb-2">
+          At Home With
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-plumSlate font-medium">
+          Taylor &amp; Toby
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-plumSlate/70 leading-relaxed">
+          No story here is complete without our two resident supervisors, professional sunbeam finders, and frequent photo-journal guests.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Taylor Card -->
+        <article class="group bg-canvas border border-mauveMist rounded-2xl overflow-hidden shadow-sm">
+          <div class="p-3 bg-lavenderMist border-b border-mauveMist">
+            <div class="overflow-hidden rounded-xl aspect-[4/3] bg-mauveMist/40">
+              <img
+                src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1000&q=80"
+                alt="Placeholder portrait for Taylor"
+                class="w-full h-full object-cover img-zoom"
+                onerror="this.src='https://placehold.co/800x600/F6F5F9/2B2536?text=Taylor';"
+              />
+            </div>
+          </div>
+          <div class="p-6 sm:p-7">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-dustyIris font-semibold mb-1.5">
+              Resident Creative Director
+            </p>
+            <h3 class="font-serif text-2xl text-plumSlate font-medium mb-2.5">Taylor</h3>
+            <p class="text-sm text-plumSlate/75 leading-relaxed">
+              Always first to inspect a fresh camera bag, a newly styled coffee table, or the best patch of afternoon window light. <em>(Swap in a few favorite lines and your own photo of Taylor anytime.)</em>
+            </p>
+          </div>
+        </article>
+
+        <!-- Toby Card -->
+        <article class="group bg-canvas border border-mauveMist rounded-2xl overflow-hidden shadow-sm">
+          <div class="p-3 bg-lavenderMist border-b border-mauveMist">
+            <div class="overflow-hidden rounded-xl aspect-[4/3] bg-mauveMist/40">
+              <img
+                src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=1000&q=80"
+                alt="Placeholder portrait for Toby"
+                class="w-full h-full object-cover img-zoom"
+                onerror="this.src='https://placehold.co/800x600/F6F5F9/2B2536?text=Toby';"
+              />
+            </div>
+          </div>
+          <div class="p-6 sm:p-7">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-dustyIris font-semibold mb-1.5">
+              Chief Comfort Officer
+            </p>
+            <h3 class="font-serif text-2xl text-plumSlate font-medium mb-2.5">Toby</h3>
+            <p class="text-sm text-plumSlate/75 leading-relaxed">
+              Firm believer in unhurried weekends, cozy throw blankets, and supervising every kitchen recipe test from a safe distance. <em>(Swap in a few favorite lines and your own photo of Toby anytime.)</em>
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6. WHAT YOU'LL FIND HERE (CONTENT PILLARS)
+         ================================================================= -->
+    <section class="bg-lavenderMist/60 border-t border-mauveMist py-20 sm:py-24">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-xs uppercase tracking-[0.2em] text-dustyIris font-semibold mb-2">
+            What You&rsquo;ll Find Here
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-plumSlate font-medium">
+            Six Pillars of the Journal
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-plumSlate/70">
+            Explore stories, guides, and photo series across the everyday topics we love most.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Cooking -->
+          <a href="index.html#journal" class="group bg-canvas border border-mauveMist rounded-2xl p-7 hover:border-dustyIris hover:shadow-sm transition-all">
+            <span class="text-[11px] uppercase tracking-[0.14em] text-dustyIris font-semibold block mb-2">01 &middot; Pillar</span>
+            <h3 class="font-serif text-2xl text-plumSlate group-hover:text-dustyIris transition-colors font-medium mb-2">Cooking</h3>
+            <p class="text-sm text-plumSlate/75 leading-relaxed">
+              Reliable weeknight dinners, simple seasonal sides, and printable recipe cards with interactive scaling.
+            </p>
+            <span class="mt-4 inline-block text-xs uppercase tracking-[0.12em] text-dustyIris font-semibold">Explore Cooking &rarr;</span>
+          </a>
+
+          <!-- Organization -->
+          <a href="index.html#journal" class="group bg-canvas border border-mauveMist rounded-2xl p-7 hover:border-dustyIris hover:shadow-sm transition-all">
+            <span class="text-[11px] uppercase tracking-[0.14em] text-dustyIris font-semibold block mb-2">02 &middot; Pillar</span>
+            <h3 class="font-serif text-2xl text-plumSlate group-hover:text-dustyIris transition-colors font-medium mb-2">Organization</h3>
+            <p class="text-sm text-plumSlate/75 leading-relaxed">
+              Quiet evening resets, practical kitchen systems, and low-stress habits that keep home feeling calm.
+            </p>
+            <span class="mt-4 inline-block text-xs uppercase tracking-[0.12em] text-dustyIris font-semibold">Explore Organization &rarr;</span>
+          </a>
+
+          <!-- Design -->
+          <a href="index.html#journal" class="group bg-canvas border border-mauveMist rounded-2xl p-7 hover:border-dustyIris hover:shadow-sm transition-all">
+            <span class="text-[11px] uppercase tracking-[0.14em] text-dustyIris font-semibold block mb-2">03 &middot; Pillar</span>
+            <h3 class="font-serif text-2xl text-plumSlate group-hover:text-dustyIris transition-colors font-medium mb-2">Design</h3>
+            <p class="text-sm text-plumSlate/75 leading-relaxed">
+              Soft neutrals, layered textures, natural light, and approachable ideas for cozy, lived-in rooms.
+            </p>
+            <span class="mt-4 inline-block text-xs uppercase tracking-[0.12em] text-dustyIris font-semibold">Explore Design &rarr;</span>
+          </a>
+
+          <!-- Travel -->
+          <a href="index.html#journal" class="group bg-canvas border border-mauveMist rounded-2xl p-7 hover:border-dustyIris hover:shadow-sm transition-all">
+            <span class="text-[11px] uppercase tracking-[0.14em] text-dustyIris font-semibold block mb-2">04 &middot; Pillar</span>
+            <h3 class="font-serif text-2xl text-plumSlate group-hover:text-dustyIris transition-colors font-medium mb-2">Travel</h3>
+            <p class="text-sm text-plumSlate/75 leading-relaxed">
+              Unhurried weekend escapes, Midwest shoreline loops, favorite coffee stops, and photo diaries.
+            </p>
+            <span class="mt-4 inline-block text-xs uppercase tracking-[0.12em] text-dustyIris font-semibold">Explore Travel &rarr;</span>
+          </a>
+
+          <!-- Small Business -->
+          <a href="index.html#journal" class="group bg-canvas border border-mauveMist rounded-2xl p-7 hover:border-dustyIris hover:shadow-sm transition-all">
+            <span class="text-[11px] uppercase tracking-[0.14em] text-dustyIris font-semibold block mb-2">05 &middot; Pillar</span>
+            <h3 class="font-serif text-2xl text-plumSlate group-hover:text-dustyIris transition-colors font-medium mb-2">Small Business</h3>
+            <p class="text-sm text-plumSlate/75 leading-relaxed">
+              Creative tools, independent makers we love, and honest notes on balancing side projects with real life.
+            </p>
+            <span class="mt-4 inline-block text-xs uppercase tracking-[0.12em] text-dustyIris font-semibold">Explore Small Business &rarr;</span>
+          </a>
+
+          <!-- Life -->
+          <a href="index.html#journal" class="group bg-canvas border border-mauveMist rounded-2xl p-7 hover:border-dustyIris hover:shadow-sm transition-all">
+            <span class="text-[11px] uppercase tracking-[0.14em] text-dustyIris font-semibold block mb-2">06 &middot; Pillar</span>
+            <h3 class="font-serif text-2xl text-plumSlate group-hover:text-dustyIris transition-colors font-medium mb-2">Life</h3>
+            <p class="text-sm text-plumSlate/75 leading-relaxed">
+              Everyday reflections, seasonal favorites, and behind-the-scenes moments with Taylor &amp; Toby.
+            </p>
+            <span class="mt-4 inline-block text-xs uppercase tracking-[0.12em] text-dustyIris font-semibold">Explore Life &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================
+       7. FOOTER IN DEEP PLUM SLATE (#2B2536)
+       ================================================================= -->
+  <footer class="bg-plumSlate text-canvas py-16">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <!-- Brand Column -->
+      <div class="lg:col-span-2">
+        <a href="index.html" class="inline-flex items-center gap-3 text-canvas group focus:outline-none" aria-label="DillPickle Consulting Home">
+          <svg class="w-12 h-12 shrink-0 text-canvas group-hover:text-lilacGray transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M25 18c-1.5-2.5 1.5-4.5 0-7" stroke-width="2" />
+            <path d="M32 16c-1.5-2.5 1.5-4.5 0-7" stroke-width="2" />
+            <path d="M39 18c-1.5-2.5 1.5-4.5 0-7" stroke-width="2" />
+            <ellipse cx="30" cy="24" rx="13" ry="3.2" stroke-width="2.2" />
+            <path d="M17 24c0 9 .8 18 2.2 24.5.4 1.8 1.9 3 3.7 3h14.2c1.8 0 3.3-1.2 3.7-3C42.2 42 43 33 43 24" stroke-width="2.2" />
+            <path d="M43 28.5c5.5-.2 9 2.5 9 7.2 0 4.8-3.8 7.8-9.5 7.5" stroke-width="2.2" />
+            <path d="M43 32.5c2.8 0 4.8 1.3 4.8 3.4 0 2.2-2 3.6-4.8 3.6" stroke-width="1.5" opacity="0.85" />
+            <path d="M12 53c11 2.2 25 2.2 38 0" stroke-width="2.2" />
+          </svg>
+          <span class="flex flex-col leading-[0.88] uppercase text-canvas group-hover:text-lilacGray transition-colors font-condensed">
+            <span class="text-[24px] font-medium tracking-[0.06em]">DillPickle</span>
+            <span class="text-[16px] font-normal tracking-[0.14em] mt-0.5">Consulting</span>
+          </span>
+        </a>
+        <p class="mt-4 text-sm text-lilacGray max-w-sm leading-relaxed">
+          A modern lifestyle journal and photography publication by Jessica &amp; Cedric Elam. Stories, spaces, recipes, and everyday life with Taylor &amp; Toby.
+        </p>
+        <div class="mt-5">
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-sm text-canvas/90 hover:text-lilacGray transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            Follow on Instagram
+          </a>
+        </div>
+      </div>
+
+      <!-- Explore Column -->
+      <div>
+        <h3 class="text-xs uppercase tracking-[0.18em] text-lilacGray font-semibold mb-4">Explore</h3>
+        <ul class="space-y-2.5 text-sm text-canvas/85">
+          <li><a href="index.html" class="hover:text-lilacGray transition-colors">Home</a></li>
+          <li><a href="index.html#journal" class="hover:text-lilacGray transition-colors">Journal</a></li>
+          <li><a href="index.html#photography" class="hover:text-lilacGray transition-colors">Photography</a></li>
+          <li><a href="about.html" class="hover:text-lilacGray transition-colors">About</a></li>
+          <li><a href="contact.html" class="hover:text-lilacGray transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div>
+        <h3 class="text-xs uppercase tracking-[0.18em] text-lilacGray font-semibold mb-4">Contact</h3>
+        <ul class="space-y-2.5 text-sm text-canvas/85">
+          <li><a href="mailto:info@dillpickleconsulting.com" class="hover:text-lilacGray transition-colors">info@dillpickleconsulting.com</a></li>
+          <li><a href="tel:6086183455" class="hover:text-lilacGray transition-colors">608-618-3455</a></li>
+          <li>Des Plaines, IL</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 mt-12 pt-6 border-t border-canvas/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-lilacGray">
+      <p>&copy; <span id="yearSpan"></span> DillPickle Consulting. All rights reserved.</p>
+      <p>Made with warmth in Des Plaines, IL.</p>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       JAVASCRIPT: MOBILE MENU & FOOTER YEAR
+       ================================================================= -->
+  <script>
+    // Set current year in footer
+    document.getElementById('yearSpan').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', !isHidden);
+      menuIconClose.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+  </script>
+</body>
+</html>

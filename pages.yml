@@ -1,0 +1,66 @@
+media:
+  input: images
+  output: /images
+
+content:
+  - name: galleries
+    label: Photography Galleries
+    type: file
+    path: data/galleries.json
+    format: json
+    fields:
+      - name: photos
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Caption / Shoot Title
+            type: string
+            required: true
+          - name: category
+            label: Category
+            type: select
+            options:
+              values:
+                - weddings
+                - couples
+                - family
+                - events
+                - business
+            required: true
+          - name: category_label
+            label: Display Label (e.g., Weddings, Family & Pets)
+            type: string
+            required: true
+          - name: image
+            label: Photo
+            type: image
+            required: true
+
+  - name: packages
+    label: Session Packages
+    type: file
+    path: data/packages.json
+    format: json
+    fields:
+      - name: items
+        label: Packages
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Package Name
+            type: string
+            required: true
+          - name: badge
+            label: Optional Badge (e.g., Most Popular)
+            type: string
+          - name: featured
+            label: Highlight Card?
+            type: boolean
+            default: false
+          - name: details
+            label: Included Features
+            type: string
+            list: true

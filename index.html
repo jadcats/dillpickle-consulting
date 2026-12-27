@@ -1,12 +1,735 @@
-<!-- Social Links Row -->
-<div class="social-links" style="display: flex; gap: 16px; align-items: center;">
-  <a href="https://instagram.com/yourusername" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="color: #766A8C; text-decoration: none;">
-    Instagram
-  </a>
-  <a href="https://pinterest.com/yourusername" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" style="color: #766A8C; text-decoration: none;">
-    Pinterest
-  </a>
-  <a href="https://facebook.com/yourusername" target="_blank" rel="noopener noreferrer" aria-label="Facebook" style="color: #766A8C; text-decoration: none;">
-    Facebook
-  </a>
-</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DillPickle Consulting — Stories, Recipes & Everyday Photography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Oswald:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F6F5F9;
+      --primary: #2B2536;
+      --accent: #766A8C;
+      --soft: #B8B1C7;
+      --border: #E1DDE8;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --font-wordmark: 'Oswald', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--primary);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--primary);
+    }
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      font-family: var(--font-wordmark);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .brand-wordmark .top { font-size: 1.05rem; font-weight: 500; }
+    .brand-wordmark .bottom { font-size: 0.7rem; color: var(--accent); letter-spacing: 0.14em; margin-top: 2px; }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    nav a:hover, nav a.active { color: var(--accent); }
+    .ig-link { display: inline-flex; align-items: center; color: var(--primary); }
+    .ig-link:hover { color: var(--accent); }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-outline { background: transparent; color: var(--primary); border-color: var(--border); }
+    .btn-outline:hover { background: var(--surface); border-color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #FFFFFF;
+      background: linear-gradient(rgba(43, 37, 54, 0.45), rgba(43, 37, 54, 0.58)),
+                  url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;
+      padding: 48px 24px;
+    }
+    .hero-content { max-width: 720px; }
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--surface);
+      margin-bottom: 14px;
+      display: block;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      font-weight: 500;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    /* Sections */
+    section { padding: 72px 24px; }
+    .container { max-width: 1140px; margin: 0 auto; }
+    .section-tag {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .section-header h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      font-weight: 500;
+    }
+
+    /* Filter Pills */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.2s;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .filter-btn.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+
+    /* Featured 60/40 Split */
+    .journal-split {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .featured-card {
+      cursor: pointer;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+    .featured-card:hover { box-shadow: 0 12px 28px rgba(43, 37, 54, 0.06); }
+    .featured-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .featured-body { padding: 26px; }
+    .post-meta {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .featured-body h3 {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .featured-body p { color: #524B5E; font-size: 0.96rem; margin-bottom: 16px; }
+
+    .recent-stack { display: flex; flex-direction: column; gap: 20px; }
+    .recent-item {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .recent-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .recent-item img { width: 108px; height: 108px; object-fit: cover; border-radius: 6px; }
+    .recent-item h4 { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 500; line-height: 1.3; margin-bottom: 4px; }
+    .recent-item p { font-size: 0.86rem; color: #524B5E; }
+
+    /* Interactive Recipe Card */
+    .recipe-band { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .recipe-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 36px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .recipe-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .recipe-top h3 { font-family: var(--font-serif); font-size: 1.8rem; font-weight: 500; }
+    .recipe-stats { display: flex; gap: 20px; font-size: 0.86rem; color: var(--accent); margin-top: 6px; }
+    .recipe-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .scale-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .scale-btn.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+
+    .recipe-group-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 18px 0 8px;
+    }
+    .ingredient-list { list-style: none; margin-bottom: 16px; }
+    .ingredient-list li {
+      padding: 6px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.94rem;
+    }
+    .ingredient-list input[type="checkbox"] { margin-top: 5px; accent-color: var(--accent); cursor: pointer; }
+    .ingredient-list input:checked + span { text-decoration: line-through; color: var(--soft); }
+
+    .recipe-steps { padding-left: 20px; color: #3D3649; font-size: 0.94rem; }
+    .recipe-steps li { margin-bottom: 10px; }
+
+    /* Photo Journal Strip */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .photo-tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-radius: 4px;
+      cursor: pointer;
+      background: var(--surface);
+    }
+    .photo-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+    .photo-tile:hover img { transform: scale(1.05); }
+
+    /* Newsletter Band */
+    .newsletter-band { background: var(--surface); border-top: 1px solid var(--border); }
+    .newsletter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .newsletter-img { border-radius: 6px; overflow: hidden; aspect-ratio: 4 / 3; }
+    .newsletter-img img { width: 100%; height: 100%; object-fit: cover; }
+    .newsletter-copy h2 { font-family: var(--font-serif); font-size: 2rem; font-weight: 500; margin-bottom: 10px; }
+    .newsletter-copy p { color: #524B5E; margin-bottom: 20px; }
+    .newsletter-form { display: flex; gap: 10px; flex-wrap: wrap; }
+    .newsletter-form input {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 56px 24px 28px;
+    }
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; font-size: 0.9rem; color: var(--soft); align-items: center; }
+    .footer-links a:hover { color: #FFFFFF; }
+    .footer-bottom {
+      max-width: 1140px;
+      margin: 22px auto 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--soft);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(43, 37, 54, 0.94);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-height: 80vh; max-width: 90vw; border-radius: 4px; }
+    .lightbox-caption { color: #FFFFFF; margin-top: 12px; font-family: var(--font-serif); font-size: 1.05rem; }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 28px;
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 820px) {
+      .journal-split, .newsletter-grid { grid-template-columns: 1fr; }
+      nav ul { display: none; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: #FFFFFF; border-bottom: 1px solid var(--border); padding: 20px; gap: 16px; }
+      nav ul.open { display: flex; }
+      .mobile-toggle { display: block; }
+    }
+    @media print {
+      header, .hero, #journal, #photo-strip, .newsletter-band, footer, .recipe-controls { display: none !important; }
+      .recipe-card { border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand" aria-label="DillPickle Consulting Home">
+        <svg width="34" height="32" viewBox="0 0 36 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 7C11 5 13 4 12 2"/>
+          <path d="M17 7C16 5 18 4 17 2"/>
+          <path d="M22 7C21 5 23 4 22 2"/>
+          <path d="M6 12H25V23C25 26.9 21.9 30 18 30H13C9.1 30 6 26.9 6 23V12Z"/>
+          <path d="M25 14H28C30.2 14 32 15.8 32 18C32 20.2 30.2 22 28 22H25"/>
+        </svg>
+        <div class="brand-wordmark">
+          <span class="top">DillPickle</span>
+          <span class="bottom">Consulting</span>
+        </div>
+      </a>
+
+      <button class="mobile-toggle" onclick="document.getElementById('navList').classList.toggle('open')" aria-label="Toggle Menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <nav>
+        <ul id="navList">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="#journal">Journal</a></li>
+          <li><a href="photography.html">Photography</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="ig-link" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-eyebrow">Des Plaines, IL &middot; Lifestyle &amp; Photography</span>
+      <h1>Stories, spaces, recipes, and everyday photography by Jessica &amp; Cedric.</h1>
+      <a href="#journal" class="btn btn-primary">Explore the Journal &rarr;</a>
+    </div>
+  </section>
+
+  <!-- Journal Split (auto-loaded from data/posts.json) -->
+  <section id="journal">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">The Journal</span>
+          <h2>Latest Stories &amp; Recipes</h2>
+        </div>
+        <a href="#recipe-spotlight" class="btn btn-outline">Jump to Recipe &darr;</a>
+      </div>
+
+      <div class="filter-bar" id="categoryFilters">
+        <button class="filter-btn active" data-cat="All">All</button>
+        <button class="filter-btn" data-cat="Cooking">Cooking</button>
+        <button class="filter-btn" data-cat="Organization">Organization</button>
+        <button class="filter-btn" data-cat="Design">Design</button>
+        <button class="filter-btn" data-cat="Travel">Travel</button>
+        <button class="filter-btn" data-cat="Small Business">Small Business</button>
+        <button class="filter-btn" data-cat="Life">Life</button>
+      </div>
+
+      <div class="journal-split" id="journalContainer"></div>
+    </div>
+  </section>
+
+  <!-- Interactive Recipe Card -->
+  <section id="recipe-spotlight" class="recipe-band">
+    <div class="container">
+      <div class="recipe-card" id="recipeCard">
+        <div class="recipe-top">
+          <div>
+            <span class="section-tag">Featured Recipe</span>
+            <h3 id="recipeTitle">Roasted Veggies with Creamy Dill Sauce</h3>
+            <div class="recipe-stats">
+              <span id="recipePrep">Prep: 15 min</span>
+              <span id="recipeCook">Cook: 25 min</span>
+              <span id="recipeServings">Servings: 4</span>
+            </div>
+          </div>
+          <div class="recipe-controls">
+            <button class="scale-btn active" id="scale1x" onclick="setScale(1)">1x</button>
+            <button class="scale-btn" id="scale2x" onclick="setScale(2)">2x</button>
+            <button class="scale-btn" onclick="window.print()">Print</button>
+          </div>
+        </div>
+        <div id="recipeIngredients"></div>
+        <h4 class="recipe-group-title" style="margin-top: 24px;">Instructions</h4>
+        <ol class="recipe-steps" id="recipeSteps"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Journal Strip (auto-loaded from data/gallery.json) -->
+  <section id="photo-strip">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Photo Journal</span>
+          <h2>Everyday Moments &amp; Travels</h2>
+        </div>
+        <a href="photography.html" class="btn btn-outline">View All Galleries &rarr;</a>
+      </div>
+      <div class="photo-grid" id="photoStripGrid"></div>
+    </div>
+  </section>
+
+  <!-- Newsletter Band -->
+  <section class="newsletter-band">
+    <div class="container">
+      <div class="newsletter-grid">
+        <div class="newsletter-img">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Warm cozy table" />
+        </div>
+        <div class="newsletter-copy">
+          <span class="section-tag">Notes from Jessica &amp; Cedric</span>
+          <h2>Good food, calm spaces, and small joys—once a month.</h2>
+          <p>No spam, just our latest recipes, favorite small-business finds, and life updates with Taylor &amp; Toby.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); document.getElementById('nlMsg').textContent='Thanks for subscribing!'; this.reset();">
+            <input type="email" required placeholder="your@email.com" aria-label="Email address" />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+          <p id="nlMsg" style="font-size:0.86rem; color:var(--accent); margin-top:8px;"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="brand" style="color: #FFFFFF;">
+        <svg width="28" height="26" viewBox="0 0 36 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 7C11 5 13 4 12 2"/><path d="M17 7C16 5 18 4 17 2"/><path d="M22 7C21 5 23 4 22 2"/>
+          <path d="M6 12H25V23C25 26.9 21.9 30 18 30H13C9.1 30 6 26.9 6 23V12Z"/>
+          <path d="M25 14H28C30.2 14 32 15.8 32 18C32 20.2 30.2 22 28 22H25"/>
+        </svg>
+        <div class="brand-wordmark">
+          <span class="top">DillPickle</span>
+          <span class="bottom" style="color: var(--soft);">Consulting</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="#journal">Journal</a>
+        <a href="photography.html">Photography</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 DillPickle Consulting &middot; Des Plaines, IL</span>
+      <span>info@dillpickleconsulting.com &middot; 608-618-3455</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="if(event.target.id==='lightbox'||event.target.classList.contains('lightbox-close')) this.classList.remove('open')">
+    <button class="lightbox-close" aria-label="Close">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <script>
+    const fallbackPosts = [
+      {
+        title: "Roasted Veggies with Creamy Dill Sauce",
+        category: "Cooking",
+        date: "2026-12-01",
+        featured: true,
+        image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1000&q=80",
+        excerpt: "An easy weeknight tray bake paired with a bright, garlicky fresh dill sauce you’ll want to spoon over everything.",
+        recipe: {
+          title: "Roasted Veggies with Creamy Dill Sauce",
+          prep_time: "15 min",
+          cook_time: "25 min",
+          servings: 4,
+          ingredient_groups: [
+            { group_name: "For the Roasted Veggies", items: ["2 cups baby potatoes, halved", "1 cup carrots, sliced diagonally", "2 tbsp olive oil", "1 tsp kosher salt"] },
+            { group_name: "For the Dill Sauce", items: ["0.5 cup Greek yogurt", "2 tbsp fresh dill, finely chopped", "1 tbsp lemon juice", "1 clove garlic, minced"] }
+          ],
+          instructions: [
+            "Preheat oven to 425°F (220°C) and line a baking sheet with parchment paper.",
+            "Toss halved potatoes and sliced carrots with olive oil and kosher salt. Roast 25 minutes until golden.",
+            "Whisk together Greek yogurt, fresh dill, lemon juice, and garlic in a small bowl.",
+            "Plate warm veggies and drizzle generously with the creamy dill sauce."
+          ]
+        }
+      },
+      {
+        title: "Simple Pantry Reset for Busy Weeks",
+        category: "Organization",
+        date: "2026-11-22",
+        image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=500&q=80",
+        excerpt: "Five calm, realistic zones that keep weeknight cooking effortless."
+      },
+      {
+        title: "A Quiet Weekend Coffee Ritual",
+        category: "Life",
+        date: "2026-11-14",
+        image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=500&q=80",
+        excerpt: "Slow mornings with a pour-over, a notebook, and Taylor & Toby."
+      },
+      {
+        title: "Small-Business Finds Along the Lake",
+        category: "Small Business",
+        date: "2026-11-05",
+        image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=500&q=80",
+        excerpt: "Independent makers and cozy shops worth supporting this season."
+      }
+    ];
+
+    const fallbackPhotos = [
+      { title: "Morning Light Along the Coast", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" },
+      { title: "Fresh Dill & Roasted Veggies", image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80" },
+      { title: "Quiet Corner in Des Plaines", image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80" },
+      { title: "Afternoon Walk with Taylor & Toby", image: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80" },
+      { title: "Everyday Coffee & Notebook", image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" },
+      { title: "Golden Hour Market", image: "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=600&q=80" }
+    ];
+
+    let allPosts = [];
+    let currentRecipe = fallbackPosts[0].recipe;
+    let currentScale = 1;
+
+    function renderJournal(cat = 'All') {
+      const filtered = cat === 'All' ? allPosts : allPosts.filter(p => p.category === cat);
+      const container = document.getElementById('journalContainer');
+      if (!filtered.length) {
+        container.innerHTML = `<p style="color:#524B5E;">No posts in this category yet—add one anytime in Pages CMS!</p>`;
+        return;
+      }
+      const main = filtered.find(p => p.featured) || filtered[0];
+      const side = filtered.filter(p => p !== main).slice(0, 3);
+      container.innerHTML = `
+        <article class="featured-card" onclick="if(mainHasRecipe()) document.getElementById('recipe-spotlight').scrollIntoView({behavior:'smooth'})">
+          <img src="${main.image}" alt="${main.title}" />
+          <div class="featured-body">
+            <span class="post-meta">${main.category} &middot; ${main.date || ''}</span>
+            <h3>${main.title}</h3>
+            <p>${main.excerpt}</p>
+            <span style="color:var(--accent); font-weight:600; font-size:0.88rem;">Read Story &rarr;</span>
+          </div>
+        </article>
+        <div class="recent-stack">
+          ${side.map(p => `
+            <article class="recent-item">
+              <img src="${p.image}" alt="${p.title}" />
+              <div>
+                <span class="post-meta">${p.category}</span>
+                <h4>${p.title}</h4>
+                <p>${p.excerpt}</p>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function scaleLine(line, factor) {
+      if (factor === 1) return line;
+      return line.replace(/^(\d+(?:\.\d+)?)/, (m) => {
+        const val = parseFloat(m) * factor;
+        return Number.isInteger(val) ? val : val.toFixed(1).replace(/\.0$/, '');
+      });
+    }
+
+    function renderRecipe() {
+      const r = currentRecipe;
+      document.getElementById('recipeTitle').textContent = r.title;
+      document.getElementById('recipePrep').textContent = `Prep: ${r.prep_time || '—'}`;
+      document.getElementById('recipeCook').textContent = `Cook: ${r.cook_time || '—'}`;
+      document.getElementById('recipeServings').textContent = `Servings: ${(r.servings || 4) * currentScale}`;
+      document.getElementById('recipeIngredients').innerHTML = (r.ingredient_groups || []).map(g => `
+        <div class="recipe-group-title">${g.group_name}</div>
+        <ul class="ingredient-list">
+          ${(g.items || []).map(item => `
+            <li><input type="checkbox" /><span>${scaleLine(item, currentScale)}</span></li>
+          `).join('')}
+        </ul>
+      `).join('');
+      document.getElementById('recipeSteps').innerHTML = (r.instructions || []).map(s => `<li>${s}</li>`).join('');
+    }
+
+    function setScale(s) {
+      currentScale = s;
+      document.getElementById('scale1x').classList.toggle('active', s === 1);
+      document.getElementById('scale2x').classList.toggle('active', s === 2);
+      renderRecipe();
+    }
+
+    function mainHasRecipe() { return !!currentRecipe; }
+
+    function renderPhotos(photos) {
+      document.getElementById('photoStripGrid').innerHTML = photos.slice(0, 6).map(p => `
+        <div class="photo-tile" onclick="openLightbox('${p.image}','${(p.title||'').replace(/'/g,"\\'")}')">
+          <img src="${p.image}" alt="${p.title}" loading="lazy" />
+        </div>
+      `).join('');
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderJournal(btn.dataset.cat);
+      });
+    });
+
+    fetch('data/posts.json')
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => {
+        allPosts = (d.items && d.items.length) ? d.items : fallbackPosts;
+        const withRecipe = allPosts.find(p => p.recipe && p.recipe.title);
+        if (withRecipe) currentRecipe = withRecipe.recipe;
+        renderJournal();
+        renderRecipe();
+      })
+      .catch(() => {
+        allPosts = fallbackPosts;
+        renderJournal();
+        renderRecipe();
+      });
+
+    fetch('data/gallery.json')
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => renderPhotos((d.photos && d.photos.length) ? d.photos : fallbackPhotos))
+      .catch(() => renderPhotos(fallbackPhotos));
+  </script>
+</body>
+</html>

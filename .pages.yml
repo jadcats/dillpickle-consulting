@@ -51,6 +51,18 @@ content:
           - name: body
             label: Story / Blog Content
             type: rich-text
+                      - name: gallery
+            label: Extra Photos & Captions (Optional)
+            type: object
+            list: true
+            fields:
+              - name: image
+                label: Photo
+                type: image
+                required: true
+              - name: caption
+                label: Description / Caption
+                type: text
           - name: recipe
             label: Recipe Card (Optional)
             type: object

@@ -284,9 +284,9 @@
       <nav>
         <ul id="navList">
           <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a href="index.html#journal">Journal</a></li>
           <li><a href="photography.html" class="active">Photography</a></li>
-          <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li>
             <a href="https://instagram.com" target="_blank" rel="noopener" class="ig-link" aria-label="Instagram">
@@ -337,15 +337,15 @@
       </div>
       <div class="footer-links">
         <a href="index.html">Home</a>
+        <a href="about.html">About</a>
         <a href="index.html#journal">Journal</a>
         <a href="photography.html">Photography</a>
-        <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 DillPickle Consulting &middot; Des Plaines, IL</span>
-      <span>info@dillpickleconsulting.com &middot; 608-618-3455</span>
+      <span>dillpickle.consulting@gmail.com &middot; 608-618-3455</span>
     </div>
   </footer>
 
@@ -372,8 +372,8 @@
     ];
 
     let allPhotos = [];
-    let visiblePhotos = [];
-    let currentIndex = 0;
+    let visiblePhotos = null;
+    let currentIndex = 1;
 
     function renderGallery(collection = 'All') {
       visiblePhotos = collection === 'All'

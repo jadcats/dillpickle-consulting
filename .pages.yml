@@ -7,7 +7,6 @@ content:
     label: Journal Posts & Recipes
     type: file
     path: data/posts.json
-    format: json
     fields:
       - name: items
         label: Posts
@@ -51,7 +50,7 @@ content:
           - name: body
             label: Story / Blog Content
             type: rich-text
-                      - name: gallery
+          - name: gallery
             label: Extra Photos & Captions (Optional)
             type: object
             list: true
@@ -100,7 +99,6 @@ content:
     label: Photography Galleries
     type: file
     path: data/gallery.json
-    format: json
     fields:
       - name: photos
         label: Photos
@@ -126,4 +124,3 @@ content:
             label: Photo
             type: image
             required: true
-

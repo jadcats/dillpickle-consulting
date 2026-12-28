@@ -4,10 +4,15 @@
       "title": "Peanut Butter Blossoms",
       "slug": "peanutbutterblossoms",
       "date": "2026-12-27",
-      "category": "Cooking",
+      "category": "Baking",
       "featured": true,
-      "image": "/images/IMG_6107_Original.jpeg",
-      "excerpt": "These cookies are my favorite type of cookies, especially during Christmas time. I think I made somewhere around 9 batches in 2021 for gifts, holiday parties, and my own personal snack stash. In this post I will show you how I make these delicious cookies and a few tricks I learned this go around. "
+      "image": "images/IMG_6107_Original.jpeg",
+      "excerpt": "These cookies are my favorite type of cookies, especially during Christmas time. I think I made somewhere around 9 batches in 2021 for gifts, holiday parties, and my own personal snack stash. In this post I will show you how I make these delicious cookies and a few tricks I learned this go around. ",
+      "gallery": [
+        {
+          "image": "images/IMG_4653_Original.jpeg"
+        }
+      ]
     }
   ]
 }

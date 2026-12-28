@@ -31,12 +31,10 @@ content:
             type: select
             options:
               values:
+                - Baking
                 - Cooking
-                - Organization
                 - Design
                 - Travel
-                - Small Business
-                - Life
             required: true
           - name: featured
             label: Feature on Homepage?

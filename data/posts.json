@@ -3,7 +3,7 @@
     {
       "title": "Peanut Butter Blossom",
       "slug": "peanutbutterblossoms",
-      "date": "2026-12-27",
+      "date": "2022-04-01",
       "category": "Baking",
       "featured": true,
       "image": "images/IMG_6107_Original.jpeg",
@@ -38,25 +38,25 @@
         "title": "Peanut Butter Blossoms",
         "prep_time": "15 min",
         "cook_time": "10 min",
-        "servings": 24,
+        "servings": 60,
         "ingredient_groups": [
           {
-            "group_name": "For the Cookies",
+            "group_name": "Cookie Dough",
             "items": [
               "1/2 Cup - Unsalted Butter, Softened",
               "1/2 Cup - Creamy Peanut Butter",
-              "1/2 Cup - Granulated Sugar",
-              "1/2 Cup - Dark Brown Sugar (Firmly Packed)",
               "1 Egg (Unbeaten)",
+              "2 T. - Milk",
               "1 tsp. - Vanilla Extract",
               "1 3/4 Cup - All-Purpose Flour (Sifted)",
+              "1/2 Cup - Granulated Sugar",
+              "1/2 Cup - Dark Brown Sugar (Firmly Packed)",
               "1/2 tsp. - Baking Soda",
-              "1/2 tsp. - Salt",
-              "2 T. - Milk"
+              "1/2 tsp. - Salt"
             ]
           },
           {
-            "group_name": "For Rolling & Topping",
+            "group_name": "Finishing Touches",
             "items": [
               "1/3 Cup - Granulated Sugar",
               "Hersey Kisses, Unwrapped"
@@ -64,10 +64,15 @@
           }
         ],
         "instructions": [
-          "Preheat oven to 350°F and line baking sheets with parchment paper.",
-          "Cream butter, peanut butter, and sugars together, then beat in egg and vanilla.",
-          "Mix in dry ingredients until combined, scoop into balls, and roll in granulated sugar.",
-          "Bake 8–10 minutes, then immediately press a chocolate kiss into the center of each warm cookie."
+          "Cream Shortening, Peanut Butter and sugars, add egg; blending vanilla and milk. Beat well.",
+          "Sift together flour, baking soda and salt; blend in gradually. Mix thoroughly. ",
+          "LET SIT IN THE FRIDGE FOR AT LEAST 24 HOURS.",
+          "Pre-heat oven to 375 degrees.",
+          "Shape by rounded teaspoons into balls. Roll in Sugar.",
+          "Place on ungreased cookie sheet.",
+          "Bake at 375 degrees for 8 minutes.",
+          "Remove from oven and place a solid milk chocolate kiss on top of each cookie; press down so that cookie cracks around edge.",
+          "Return to Oven; bake 2 - 5 minutes longer."
         ]
       }
     }

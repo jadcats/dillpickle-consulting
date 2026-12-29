@@ -190,7 +190,7 @@
       transition: box-shadow 0.2s;
     }
     .featured-card:hover { box-shadow: 0 12px 28px rgba(43, 37, 54, 0.06); }
-    .featured-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .featured-card > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
     .featured-body { padding: 26px; }
     .post-meta {
       font-size: 0.76rem;
@@ -467,11 +467,11 @@
         <div class="recipe-top">
           <div>
             <span class="section-tag">Featured Recipe</span>
-            <h3 id="recipeTitle">Peanut Butter Blossoms</h3>
+            <h3 id="recipeTitle"></h3>
             <div class="recipe-stats">
-              <span id="recipePrep">Prep: 15 min</span>
-              <span id="recipeCook">Cook: 25 min</span>
-              <span id="recipeServings">Servings: 4</span>
+              <span id="recipePrep"></span>
+              <span id="recipeCook"></span>
+              <span id="recipeServings"></span>
             </div>
           </div>
           <div class="recipe-controls">
@@ -558,101 +558,64 @@
   </div>
 
   <script>
-    const fallbackPosts = [
-      {
-        title: "Roasted Veggies with Creamy Dill Sauce",
-        category: "Cooking",
-        date: "2026-12-01",
-        featured: true,
-        image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1000&q=80",
-        excerpt: "An easy weeknight tray bake paired with a bright, garlicky fresh dill sauce you’ll want to spoon over everything.",
-        recipe: {
-          title: "Roasted Veggies with Creamy Dill Sauce",
-          prep_time: "15 min",
-          cook_time: "25 min",
-          servings: 4,
-          ingredient_groups: [
-            { group_name: "For the Roasted Veggies", items: ["2 cups baby potatoes, halved", "1 cup carrots, sliced diagonally", "2 tbsp olive oil", "1 tsp kosher salt"] },
-            { group_name: "For the Dill Sauce", items: ["0.5 cup Greek yogurt", "2 tbsp fresh dill, finely chopped", "1 tbsp lemon juice", "1 clove garlic, minced"] }
-          ],
-          instructions: [
-            "Preheat oven to 425°F (220°C) and line a baking sheet with parchment paper.",
-            "Toss halved potatoes and sliced carrots with olive oil and kosher salt. Roast 25 minutes until golden.",
-            "Whisk together Greek yogurt, fresh dill, lemon juice, and garlic in a small bowl.",
-            "Plate warm veggies and drizzle generously with the creamy dill sauce."
-          ]
-        }
-      },
-      {
-        title: "Simple Pantry Reset for Busy Weeks",
-        category: "Organization",
-        date: "2026-11-22",
-        image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=500&q=80",
-        excerpt: "Five calm, realistic zones that keep weeknight cooking effortless."
-      },
-      {
-        title: "A Quiet Weekend Coffee Ritual",
-        category: "Life",
-        date: "2026-11-14",
-        image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=500&q=80",
-        excerpt: "Slow mornings with a pour-over, a notebook, and Taylor & Toby."
-      },
-      {
-        title: "Small-Business Finds Along the Lake",
-        category: "Small Business",
-        date: "2026-11-05",
-        image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=500&q=80",
-        excerpt: "Independent makers and cozy shops worth supporting this season."
-      }
-    ];
-
-    const fallbackPhotos = [
-      { title: "Morning Light Along the Coast", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80" },
-      { title: "Fresh Dill & Roasted Veggies", image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80" },
-      { title: "Quiet Corner in Des Plaines", image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80" },
-      { title: "Afternoon Walk with Taylor & Toby", image: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80" },
-      { title: "Everyday Coffee & Notebook", image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" },
-      { title: "Golden Hour Market", image: "https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=600&q=80" }
-    ];
-
     let allPosts = [];
-    let currentRecipe = null; 
+    let currentRecipe = null;
     let currentScale = 1;
+
+    // Strips any accidental leading slash so GitHub Pages finds images/...
+    const fixPath = (p) => (p ? String(p).replace(/^\//, '') : '');
 
     function renderJournal(cat = 'All') {
       const filtered = cat === 'All' ? allPosts : allPosts.filter(p => p.category === cat);
       const container = document.getElementById('journalContainer');
+
       if (!filtered.length) {
         container.innerHTML = `<p style="color:#524B5E;">No posts in this category yet—add one anytime in Pages CMS!</p>`;
         return;
       }
+
       const main = filtered.find(p => p.featured) || filtered[0];
       const side = filtered.filter(p => p !== main).slice(0, 3);
+
+      const mainGalleryHtml = (main.gallery && main.gallery.length) ? `
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px; margin:16px 0;">
+          ${main.gallery.map(g => `
+            <figure style="margin:0;">
+              <img src="${fixPath(g.image)}" alt="${(g.caption || main.title).replace(/"/g, '&quot;')}" style="width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:4px; cursor:pointer;" onclick="event.stopPropagation(); openLightbox('${fixPath(g.image)}', '${(g.caption || main.title).replace(/'/g, "\\'")}')" />
+              ${g.caption ? `<figcaption style="font-size:0.78rem; color:#524B5E; margin-top:4px;">${g.caption}</figcaption>` : ''}
+            </figure>
+          `).join('')}
+        </div>
+      ` : '';
+
+      const mainTipsHtml = (main.tips && main.tips.length) ? `
+        <div style="background: var(--surface); border-left: 3px solid var(--accent); padding: 14px 18px; border-radius: 4px; margin: 16px 0;">
+          <strong style="display:block; font-size:0.76rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--accent); margin-bottom:6px;">Tips &amp; Notes</strong>
+          <ul style="padding-left:18px; font-size:0.9rem; color:#524B5E;">
+            ${main.tips.map(t => `<li>${t}</li>`).join('')}
+          </ul>
+        </div>
+      ` : '';
+
       container.innerHTML = `
         <article class="featured-card" onclick="if(mainHasRecipe()) document.getElementById('recipe-spotlight').scrollIntoView({behavior:'smooth'})">
-          <img src="${main.image}" alt="${main.title}" />
+          <img src="${fixPath(main.image)}" alt="${main.title}" />
           <div class="featured-body">
             <span class="post-meta">${main.category} &middot; ${main.date || ''}</span>
             <h3>${main.title}</h3>
             <p>${main.excerpt}</p>
-            <span style="color:var(--accent); font-weight:600; font-size:0.88rem;">Read Story &rarr;</span>
+            ${mainGalleryHtml}
+            ${mainTipsHtml}
+            ${mainHasRecipe() ? `<span style="color:var(--accent); font-weight:600; font-size:0.88rem;">Jump to Recipe &rarr;</span>` : ''}
           </div>
         </article>
         <div class="recent-stack">
           ${side.map(p => `
             <article class="recent-item">
-              <img src="${p.image}" alt="${p.title}" />
+              <img src="${fixPath(p.image)}" alt="${p.title}" />
               <div>
                 <span class="post-meta">${p.category}</span>
                 <h4>${p.title}</h4>
-                ${(main.tips && main.tips.length) ? `
-  <div style="background: var(--surface); border-left: 3px solid var(--accent); padding: 14px 18px; border-radius: 4px; margin: 16px 0;">
-    <strong style="display:block; font-size:0.76rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--accent); margin-bottom:6px;">Tips &amp; Notes</strong>
-    <ul style="padding-left:18px; font-size:0.9rem; color:#524B5E;">
-      ${main.tips.map(t => `<li>${t}</li>`).join('')}
-    </ul>
-  </div>
-` : ''}
                 <p>${p.excerpt}</p>
               </div>
             </article>
@@ -670,7 +633,9 @@
     }
 
     function renderRecipe() {
+      if (!currentRecipe) return;
       const r = currentRecipe;
+      document.getElementById('recipe-spotlight').style.display = 'block';
       document.getElementById('recipeTitle').textContent = r.title;
       document.getElementById('recipePrep').textContent = `Prep: ${r.prep_time || '—'}`;
       document.getElementById('recipeCook').textContent = `Cook: ${r.cook_time || '—'}`;
@@ -696,9 +661,14 @@
     function mainHasRecipe() { return !!currentRecipe; }
 
     function renderPhotos(photos) {
-      document.getElementById('photoStripGrid').innerHTML = photos.slice(0, 6).map(p => `
-        <div class="photo-tile" onclick="openLightbox('${p.image}','${(p.title||'').replace(/'/g,"\\'")}')">
-          <img src="${p.image}" alt="${p.title}" loading="lazy" />
+      const grid = document.getElementById('photoStripGrid');
+      if (!photos.length) {
+        grid.innerHTML = `<p style="color:#524B5E;">No gallery photos yet—upload them anytime in Pages CMS!</p>`;
+        return;
+      }
+      grid.innerHTML = photos.slice(0, 6).map(p => `
+        <div class="photo-tile" onclick="openLightbox('${fixPath(p.image)}','${(p.title || '').replace(/'/g, "\\'")}')">
+          <img src="${fixPath(p.image)}" alt="${p.title}" loading="lazy" />
         </div>
       `).join('');
     }
@@ -720,22 +690,26 @@
     fetch('data/posts.json')
       .then(r => r.ok ? r.json() : Promise.reject())
       .then(d => {
-        allPosts = (d.items && d.items.length) ? d.items : fallbackPosts;
+        allPosts = (d.items && d.items.length) ? d.items : [];
         const withRecipe = allPosts.find(p => p.recipe && p.recipe.title);
-        if (withRecipe) currentRecipe = withRecipe.recipe;
+        if (withRecipe) {
+          currentRecipe = withRecipe.recipe;
+          renderRecipe();
+        } else {
+          document.getElementById('recipe-spotlight').style.display = 'none';
+        }
         renderJournal();
-        renderRecipe();
       })
       .catch(() => {
-        allPosts = fallbackPosts;
+        allPosts = [];
+        document.getElementById('recipe-spotlight').style.display = 'none';
         renderJournal();
-        renderRecipe();
       });
 
     fetch('data/gallery.json')
       .then(r => r.ok ? r.json() : Promise.reject())
-      .then(d => renderPhotos((d.photos && d.photos.length) ? d.photos : fallbackPhotos))
-      .catch(() => renderPhotos(fallbackPhotos));
+      .then(d => renderPhotos((d.photos && d.photos.length) ? d.photos : []))
+      .catch(() => renderPhotos([]));
   </script>
 </body>
 </html>

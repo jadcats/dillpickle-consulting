@@ -5,37 +5,53 @@
       "slug": "peanutbutterblossoms",
       "date": "2026-12-27",
       "category": "Baking",
-      "featured": false,
+      "featured": true,
       "image": "images/IMG_6107_Original.jpeg",
-      "excerpt": "These cookies are my favorite type of cookies, especially during Christmas time. I think I made somewhere around 9 batches in 2021 for gifts, holiday parties, and my own personal snack stash. In this post I will show you how I make these delicious cookies and a few tricks I learned this go around. ",
+      "excerpt": "These cookies are my favorite type of cookies, especially during Christmas time. I think I made somewhere around 9 batches in 2021 for gifts, holiday parties, and my own personal snack stash. In this post I will show you how I make these delicious cookies and a few tricks I learned this go around.",
       "gallery": [
         {
           "image": "images/IMG_4653_Original.jpeg",
-          "caption": "Dough balls waiting for turn in oven."
+          "caption": "Rolled dough balls lined up and ready for the oven."
         }
       ],
       "tips": [
-        "I like to buy a very large amount of Hersey kisses (usually enough to last me the entire Christmas season) then unwrap them all at once and store in my fridge.",
-        "I do not follow the directions above, just ask my husband, I just go through the list above and add the items as they appear on the list, leaving flour (unsifted) for the last ingredient added.",
-        "For brown sugar, I generally use dark brown sugar. This is a personal choice, as it’s tastes better to me.",
-        "I like to make the dough one night, place in fridge until next night to bake.",
-        "I roll all the dough balls at once (or after first batch goes in), to save time and make clean up easier. You can also place dough in fridge between oven batches.",
-        "I also make slightly bigger cookies, so they might yield closer to 3 Dozen."
+        "Unwrap all the chocolate kisses before baking so you can press them in right away.",
+        "Add your second tip here."
       ],
       "recipe": {
         "title": "Peanut Butter Blossoms",
+        "prep_time": "15 min",
+        "cook_time": "10 min",
+        "servings": 24,
         "ingredient_groups": [
           {
+            "group_name": "For the Cookies",
             "items": [
-              "1/2 Cup Softened Butter",
-              "1/2 Cup Peanut Butter",
-              "1/2 Cup Granulated Sugar",
-              "1/2 Cup Dark Brown Sugar (Firmly Packed)"
+              "0.5 cup unsalted butter, softened",
+              "0.5 cup creamy peanut butter",
+              "0.5 cup granulated sugar",
+              "0.5 cup packed brown sugar",
+              "1 large egg",
+              "1 tsp vanilla extract",
+              "1.5 cups all-purpose flour",
+              "0.75 tsp baking soda",
+              "0.5 tsp baking powder",
+              "0.25 tsp salt"
+            ]
+          },
+          {
+            "group_name": "For Rolling & Topping",
+            "items": [
+              "0.33 cup granulated sugar",
+              "24 chocolate kisses, unwrapped"
             ]
           }
         ],
         "instructions": [
-          "Cream Shortening, Peanut Butter and sugars, add egg; blending vanilla and milk. Beat well."
+          "Preheat oven to 350°F and line baking sheets with parchment paper.",
+          "Cream butter, peanut butter, and sugars together, then beat in egg and vanilla.",
+          "Mix in dry ingredients until combined, scoop into balls, and roll in granulated sugar.",
+          "Bake 8–10 minutes, then immediately press a chocolate kiss into the center of each warm cookie."
         ]
       }
     }

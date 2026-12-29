@@ -16,21 +16,3 @@
     }
   ]
 }
-fetch('data/posts.json')
-  .then(r => r.ok ? r.json() : Promise.reject())
-  .then(d => {
-    allPosts = (d.items && d.items.length) ? d.items : [];
-    const withRecipe = allPosts.find(p => p.recipe && p.recipe.title);
-    if (withRecipe) {
-      currentRecipe = withRecipe.recipe;
-      renderRecipe();
-    } else {
-      document.getElementById('recipe-spotlight').style.display = 'none';
-    }
-    renderJournal();
-  })
-  .catch(() => {
-    allPosts = [];
-    document.getElementById('recipe-spotlight').style.display = 'none';
-    renderJournal();
-  });

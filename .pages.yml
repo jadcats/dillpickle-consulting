@@ -62,10 +62,10 @@ content:
               - name: caption
                 label: Description / Caption
                 type: text
-         - name: tips
-           label: Tips & Notes (Optional)
-           type: string
-           list: true
+          - name: tips
+            label: Tips & Notes (Optional)
+            type: string
+            list: true
           - name: recipe
             label: Recipe Card (Optional)
             type: object

@@ -493,9 +493,9 @@
       <div class="filter-bar" id="categoryFilters">
         <button class="filter-btn active" data-cat="All">All</button>
         <button class="filter-btn" data-cat="The Pickle Jar">The Pickle Jar</button>
-        <button class="filter-btn" data-cat="Baking">Baking</button>
-        <button class="filter-btn" data-cat="Cooking">Cooking</button>
+        <button class="filter-btn" data-cat="Recipes">Recipes</button>
         <button class="filter-btn" data-cat="Design">Design</button>
+        <button class="filter-btn" data-cat="Photography">Photography</button>
         <button class="filter-btn" data-cat="Travel">Travel</button>
       </div>
 
@@ -736,11 +736,6 @@
       `).join('');
       document.getElementById('recipeSteps').innerHTML = (r.instructions || []).map(s => `<li>${s}</li>`).join('');
     }
-
-    function setScale(s) {
-      currentScale = s;
-      document.getElementById('scale1x').classList.toggle('active', s === 1);
-      document.getElementById('scale2x').classList.toggle('active', s === 2);
       renderRecipe();
     }
 

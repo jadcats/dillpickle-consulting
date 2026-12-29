@@ -645,6 +645,14 @@
               <div>
                 <span class="post-meta">${p.category}</span>
                 <h4>${p.title}</h4>
+                ${(main.tips && main.tips.length) ? `
+  <div style="background: var(--surface); border-left: 3px solid var(--accent); padding: 14px 18px; border-radius: 4px; margin: 16px 0;">
+    <strong style="display:block; font-size:0.76rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--accent); margin-bottom:6px;">Tips &amp; Notes</strong>
+    <ul style="padding-left:18px; font-size:0.9rem; color:#524B5E;">
+      ${main.tips.map(t => `<li>${t}</li>`).join('')}
+    </ul>
+  </div>
+` : ''}
                 <p>${p.excerpt}</p>
               </div>
             </article>

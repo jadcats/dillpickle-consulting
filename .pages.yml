@@ -7,6 +7,7 @@ content:
     label: Journal Posts & Recipes
     type: file
     path: data/posts.json
+    format: json
     fields:
       - name: items
         label: Posts
@@ -29,11 +30,11 @@ content:
             label: Category
             type: select
             options:
-            values:
-              - Baking
-              - Cooking
-              - Design
-              - Travel
+              values:
+                - Baking
+                - Cooking
+                - Design
+                - Travel
             required: true
           - name: featured
             label: Feature on Homepage?
@@ -103,6 +104,7 @@ content:
     label: Photography Galleries
     type: file
     path: data/gallery.json
+    format: json
     fields:
       - name: photos
         label: Photos
@@ -117,12 +119,12 @@ content:
             label: Collection
             type: select
             options:
-            values:
-              - Travel & Places
-              - Food & Kitchen
-              - Home & Details
-              - Taylor & Toby
-              - Portraits & Everyday
+              values:
+                - Travel & Places
+                - Food & Kitchen
+                - Home & Details
+                - Taylor & Toby
+                - Portraits & Everyday
             required: true
           - name: image
             label: Photo

@@ -736,6 +736,11 @@
       `).join('');
       document.getElementById('recipeSteps').innerHTML = (r.instructions || []).map(s => `<li>${s}</li>`).join('');
     }
+
+    function setScale(s) {
+      currentScale = s;
+      document.getElementById('scale1x').classList.toggle('active', s === 1);
+      document.getElementById('scale2x').classList.toggle('active', s === 2);
       renderRecipe();
     }
 

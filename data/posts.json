@@ -5,14 +5,38 @@
       "slug": "peanutbutterblossoms",
       "date": "2026-12-27",
       "category": "Baking",
-      "featured": true,
+      "featured": false,
       "image": "images/IMG_6107_Original.jpeg",
       "excerpt": "These cookies are my favorite type of cookies, especially during Christmas time. I think I made somewhere around 9 batches in 2021 for gifts, holiday parties, and my own personal snack stash. In this post I will show you how I make these delicious cookies and a few tricks I learned this go around. ",
       "gallery": [
         {
           "image": "images/IMG_4653_Original.jpeg"
         }
-      ]
+      ],
+      "tips": [
+        "I like to buy a very large amount of Hersey kisses (usually enough to last me the entire Christmas season) then unwrap them all at once and store in my fridge.",
+        "I do not follow the directions above, just ask my husband, I just go through the list above and add the items as they appear on the list, leaving flour (unsifted) for the last ingredient added.",
+        "For brown sugar, I generally use dark brown sugar. This is a personal choice, as it’s tastes better to me.",
+        "I like to make the dough one night, place in fridge until next night to bake.",
+        "I roll all the dough balls at once (or after first batch goes in), to save time and make clean up easier. You can also place dough in fridge between oven batches.",
+        "I also make slightly bigger cookies, so they might yield closer to 3 Dozen."
+      ],
+      "recipe": {
+        "title": "Peanut Butter Blossoms",
+        "ingredient_groups": [
+          {
+            "items": [
+              "1/2 Cup Softened Butter",
+              "1/2 Cup Peanut Butter",
+              "1/2 Cup Granulated Sugar",
+              "1/2 Cup Dark Brown Sugar (Firmly Packed)"
+            ]
+          }
+        ],
+        "instructions": [
+          "Cream Shortening, Peanut Butter and sugars, add egg; blending vanilla and milk. Beat well."
+        ]
+      }
     }
   ]
 }

@@ -79,6 +79,33 @@
           "Return to Oven; bake 2 - 5 minutes longer."
         ]
       }
+    },
+    {
+      "title": "2026 Elam Holiday Card",
+      "slug": "2026 Elam Holiday Card",
+      "date": "2027-01-01",
+      "category": "Design",
+      "featured": false,
+      "image": "images/IMG_8516.jpeg",
+      "excerpt": "2026 Elam Yearly Recap\n\nWishing you a wonderful holiday season surrounded by loved ones!\n\n2026 was packed with big milestones and nonstop adventures — 10 states, 9 countries, two cruises (Alaska with family and Boston to New Orleans), and a new hobby tackling escape rooms!\n\nMeanwhile, Taylor and Toby held down the fort and kept us laughing all year.\n\nProfessionally, Jessica is officially a Buyer! Outside of work, she crushed 6 races (two 8Ks and four 5Ks, including Chicago's Run This Town series), invented 6 new Pi Taco flavors, and started diving into fun creative side projects.\n\nCedric has been thriving as an IT Manager of Applications, and in his spare time he's been coding up a storm, gaming, and planning our next great adventures.\n\nAs always, our door is open — we love having visitors and hearing from everyone.\n\nWishing you all a joyful 2027!\n\nTravel & Photography: @dillpicklephotography | Cat Updates: @taylorandtobyelam",
+      "gallery": [
+        {
+          "image": "images/IMG_8516.jpeg",
+          "caption": "2026 Elam Family - Front of Card"
+        },
+        {
+          "image": "images/IMG_8517.jpeg",
+          "caption": "2026 Elam Holiday Card - Back"
+        },
+        {
+          "image": "images/IMG_8220.png",
+          "caption": "2026 Taylor and Toby Elam, Sticker\n\n*** Each holiday card, got a special designed sticker! ***"
+        },
+        {
+          "image": "images/B23296CC-F06C-4600-9333-80F9BBD648C5.png",
+          "caption": "2026 Taylor and Toby Elam, Gift Tag\n\n*** Each gift this holiday season, got the custom gift tag. ***"
+        }
+      ]
     }
   ]
 }

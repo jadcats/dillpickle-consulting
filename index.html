@@ -351,6 +351,22 @@
     }
 
     /* Lightbox */
+    <!-- Full-Screen Post Reader -->
+  <div class="post-modal" id="postModal" onclick="if(event.target.id==='postModal') closePost()">
+    <div class="post-modal-card">
+      <button class="post-modal-close" onclick="closePost()" aria-label="Close Post">&times;</button>
+      <img id="postModalImg" class="post-modal-hero" src="" alt="" />
+      <div class="post-modal-body">
+        <span class="post-meta" id="postModalMeta"></span>
+        <h2 id="postModalTitle"></h2>
+        <p id="postModalExcerpt" style="color:#524B5E; font-size:1.05rem;"></p>
+        <div class="post-modal-content" id="postModalContent"></div>
+        <div id="postModalGallery"></div>
+        <div id="postModalTips"></div>
+        <div id="postModalRecipeAction"></div>
+      </div>
+    </div>
+  </div>
     .lightbox {
       display: none;
       position: fixed;
@@ -386,6 +402,48 @@
       header, .hero, #journal, #photo-strip, .newsletter-band, footer, .recipe-controls { display: none !important; }
       .recipe-card { border: none; padding: 0; }
     }
+    
+    /* Full-Screen Post Reader Modal */
+    .post-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 190;
+      background: rgba(43, 37, 54, 0.72);
+      overflow-y: auto;
+      padding: 24px 16px;
+    }
+    .post-modal.open { display: block; }
+    .post-modal-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--bg);
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+    .post-modal-close {
+      position: sticky;
+      top: 12px;
+      float: right;
+      margin: 12px 12px 0 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .post-modal-hero { width: 100%; max-height: 420px; object-fit: cover; }
+    .post-modal-body { padding: 32px; }
+    .post-modal-body h2 { font-family: var(--font-serif); font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 12px; }
+    .post-modal-content { margin-top: 18px; color: #3D3649; line-height: 1.75; }
+    .post-modal-content p { margin-bottom: 14px; }
   </style>
 </head>
 <body>
@@ -697,7 +755,92 @@
         } else {
           document.getElementById('recipe-spotlight').style.display = 'none';
         }
-        renderJournal();
+            function renderJournal(cat = 'All') {
+      const filtered = cat === 'All' ? allPosts : allPosts.filter(p => p.category === cat);
+      const container = document.getElementById('journalContainer');
+
+      if (!filtered.length) {
+        container.innerHTML = `<p style="color:#524B5E;">No posts in this category yet—add one anytime!</p>`;
+        return;
+      }
+
+      const main = filtered.find(p => p.featured) || filtered[0];
+      const side = filtered.filter(p => p !== main).slice(0, 3);
+      const mainIdx = allPosts.indexOf(main);
+
+      container.innerHTML = `
+        <article class="featured-card" onclick="openPost(${mainIdx})">
+          <img src="${fixPath(main.image)}" alt="${main.title}" />
+          <div class="featured-body">
+            <span class="post-meta">${main.category} &middot; ${main.date || ''}</span>
+            <h3>${main.title}</h3>
+            <p>${main.excerpt}</p>
+            <span style="color:var(--accent); font-weight:600; font-size:0.88rem;">Read Full Post &rarr;</span>
+          </div>
+        </article>
+        <div class="recent-stack">
+          ${side.map(p => {
+            const idx = allPosts.indexOf(p);
+            return `
+              <article class="recent-item" onclick="openPost(${idx})">
+                <img src="${fixPath(p.image)}" alt="${p.title}" />
+                <div>
+                  <span class="post-meta">${p.category}</span>
+                  <h4>${p.title}</h4>
+                  <p>${p.excerpt}</p>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function openPost(idx) {
+      const p = allPosts[idx];
+      if (!p) return;
+      document.getElementById('postModalImg').src = fixPath(p.image);
+      document.getElementById('postModalImg').alt = p.title;
+      document.getElementById('postModalMeta').textContent = `${p.category}${p.date ? ' · ' + p.date : ''}`;
+      document.getElementById('postModalTitle').textContent = p.title;
+      document.getElementById('postModalExcerpt').textContent = p.excerpt || '';
+      document.getElementById('postModalContent').innerHTML = p.body || '';
+
+      document.getElementById('postModalGallery').innerHTML = (p.gallery && p.gallery.length) ? `
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:12px; margin:20px 0;">
+          ${p.gallery.map(g => `
+            <figure style="margin:0;">
+              <img src="${fixPath(g.image)}" alt="${(g.caption || p.title).replace(/"/g, '&quot;')}" style="width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:4px; cursor:pointer;" onclick="openLightbox('${fixPath(g.image)}', '${(g.caption || p.title).replace(/'/g, "\\'")}')" />
+              ${g.caption ? `<figcaption style="font-size:0.8rem; color:#524B5E; margin-top:4px;">${g.caption}</figcaption>` : ''}
+            </figure>
+          `).join('')}
+        </div>
+      ` : '';
+
+      document.getElementById('postModalTips').innerHTML = (p.tips && p.tips.length) ? `
+        <div style="background: var(--surface); border-left: 3px solid var(--accent); padding: 14px 18px; border-radius: 4px; margin: 20px 0;">
+          <strong style="display:block; font-size:0.76rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--accent); margin-bottom:6px;">Tips &amp; Notes</strong>
+          <ul style="padding-left:18px; font-size:0.92rem; color:#524B5E;">
+            ${p.tips.map(t => `<li>${t}</li>`).join('')}
+          </ul>
+        </div>
+      ` : '';
+
+      // Only show "Jump to Recipe" if THIS specific post has a recipe
+      document.getElementById('postModalRecipeAction').innerHTML = (p.recipe && p.recipe.title) ? `
+        <button class="btn btn-primary" style="margin-top:12px;" onclick="currentRecipe = allPosts[${idx}].recipe; renderRecipe(); closePost(); document.getElementById('recipe-spotlight').scrollIntoView({behavior:'smooth'});">
+          Jump to Recipe &darr;
+        </button>
+      ` : '';
+
+      document.getElementById('postModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePost() {
+      document.getElementById('postModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
       })
       .catch(() => {
         allPosts = [];

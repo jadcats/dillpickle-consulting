@@ -32,6 +32,27 @@
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
 
+    /* Social Icons */
+    .social-links {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .social-links a:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+    footer .social-links a { color: var(--soft); }
+    footer .social-links a:hover { color: #FFFFFF; }
+
     /* Header & Navigation */
     header {
       position: sticky;
@@ -69,14 +90,12 @@
     nav ul {
       display: flex;
       list-style: none;
-      gap: 28px;
+      gap: 24px;
       align-items: center;
       font-size: 0.92rem;
       font-weight: 500;
     }
     nav a:hover, nav a.active { color: var(--accent); }
-    .ig-link { display: inline-flex; align-items: center; color: var(--primary); }
-    .ig-link:hover { color: var(--accent); }
 
     .mobile-toggle {
       display: none;
@@ -105,7 +124,7 @@
     /* Hero */
     .hero {
       position: relative;
-      min-height: 70vh;
+      min-height: 68vh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -281,23 +300,6 @@
     .recipe-steps { padding-left: 20px; color: #3D3649; font-size: 0.94rem; }
     .recipe-steps li { margin-bottom: 10px; }
 
-    /* Photo Journal Strip */
-    .photo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
-    }
-    .photo-tile {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
-      border-radius: 4px;
-      cursor: pointer;
-      background: var(--surface);
-    }
-    .photo-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
-    .photo-tile:hover img { transform: scale(1.05); }
-
     /* Newsletter Band */
     .newsletter-band { background: var(--surface); border-top: 1px solid var(--border); }
     .newsletter-grid {
@@ -333,12 +335,11 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 32px;
       padding-bottom: 32px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
-    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; font-size: 0.9rem; color: var(--soft); align-items: center; }
-    .footer-links a:hover { color: #FFFFFF; }
     .footer-bottom {
       max-width: 1140px;
       margin: 22px auto 0;
@@ -425,7 +426,7 @@
       .mobile-toggle { display: block; }
     }
     @media print {
-      header, .hero, #journal, #photo-strip, .newsletter-band, footer, .recipe-controls { display: none !important; }
+      header, .hero, #journal, .newsletter-band, footer, .recipe-controls { display: none !important; }
       .recipe-card { border: none; padding: 0; }
     }
   </style>
@@ -458,11 +459,28 @@
           <li><a href="index.html" class="active">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="#journal">Journal</a></li>
-          <li><a href="photography.html">Photography</a></li>
           <li><a href="contact.html">Contact</a></li>
-          <li>
-            <a href="https://instagram.com" target="_blank" rel="noopener" class="ig-link" aria-label="Instagram">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          <li class="social-links" aria-label="Social Media">
+            <a href="https://www.facebook.com/share/1EzizqbKw1/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/dillpicklephotography?avpt=N29lZTljNTc3eWp6&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/company/dillpickle-photography/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="https://youtube.com/@dillpicklephotography?si=nLbQw-1SjzW-3vWd" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+            </a>
+            <a href="https://x.com/DillPicklePhoto" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16"/><path d="M20 4L4 20"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@dillpicklephotography?_r=1&_t=ZP-9CcdNFQfeut" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+            <a href="https://www.reddit.com/r/dillpicklephotography/?screen_view_count=1&ext-referrer=EXTERNAL" target="_blank" rel="noopener noreferrer" aria-label="Reddit">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7"/><path d="M12 7l2-4 3 1"/><circle cx="18" cy="4" r="1"/><circle cx="9.5" cy="13.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="14.5" cy="13.5" r="0.8" fill="currentColor" stroke="none"/><path d="M9.5 17c1 .8 4 .8 5 0"/></svg>
             </a>
           </li>
         </ul>
@@ -493,10 +511,11 @@
       <div class="filter-bar" id="categoryFilters">
         <button class="filter-btn active" data-cat="All">All</button>
         <button class="filter-btn" data-cat="The Pickle Jar">The Pickle Jar</button>
-        <button class="filter-btn" data-cat="Recipes">Recipes</button>
+        <button class="filter-btn" data-cat="Baking">Baking</button>
+        <button class="filter-btn" data-cat="Cooking">Cooking</button>
         <button class="filter-btn" data-cat="Design">Design</button>
-        <button class="filter-btn" data-cat="Photography">Photography</button>
         <button class="filter-btn" data-cat="Travel">Travel</button>
+        <button class="filter-btn" data-cat="Photography">Photography</button>
       </div>
 
       <div class="journal-split" id="journalContainer"></div>
@@ -530,20 +549,6 @@
     </div>
   </section>
 
-  <!-- Photo Journal Strip (auto-loaded from data/gallery.json) -->
-  <section id="photo-strip">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <span class="section-tag">Photo Journal</span>
-          <h2>Everyday Moments &amp; Travels</h2>
-        </div>
-        <a href="photography.html" class="btn btn-outline">View All Galleries &rarr;</a>
-      </div>
-      <div class="photo-grid" id="photoStripGrid"></div>
-    </div>
-  </section>
-
   <!-- Newsletter Band -->
   <section class="newsletter-band">
     <div class="container">
@@ -555,11 +560,11 @@
           <span class="section-tag">Notes from Jessica &amp; Cedric</span>
           <h2>Good food, calm spaces, and small joys—once a month.</h2>
           <p>No spam, just our latest recipes, favorite small-business finds, and life updates with Taylor &amp; Toby.</p>
-          <form class="newsletter-form" onsubmit="event.preventDefault(); document.getElementById('nlMsg').textContent='Thanks for subscribing!'; this.reset();">
-            <input type="email" required placeholder="your@email.com" aria-label="Email address" />
+          <!-- Replace YOUR_FORM_ID with your real Formspree endpoint -->
+          <form class="newsletter-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <input type="email" name="email" required placeholder="your@email.com" aria-label="Email address" />
             <button type="submit" class="btn btn-primary">Subscribe</button>
           </form>
-          <p id="nlMsg" style="font-size:0.86rem; color:var(--accent); margin-top:8px;"></p>
         </div>
       </div>
     </div>
@@ -579,12 +584,29 @@
           <span class="bottom" style="color: var(--soft);">Consulting</span>
         </div>
       </div>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="#journal">Journal</a>
-        <a href="photography.html">Photography</a>
-        <a href="contact.html">Contact</a>
+
+      <div class="social-links" aria-label="Social Media">
+        <a href="https://www.facebook.com/dillpickleconsulting" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/dillpickleconsulting" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/company/dillpickle-consulting/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://youtube.com/@dillpickleconsulting" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+        </a>
+        <a href="https://x.com/DillPickleConsulting" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16"/><path d="M20 4L4 20"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@dillpickleconsulting" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+        </a>
+        <a href="https://www.reddit.com/r/dillpickleconsulting" target="_blank" rel="noopener noreferrer" aria-label="Reddit">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7"/><path d="M12 7l2-4 3 1"/><circle cx="18" cy="4" r="1"/><circle cx="9.5" cy="13.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="14.5" cy="13.5" r="0.8" fill="currentColor" stroke="none"/><path d="M9.5 17c1 .8 4 .8 5 0"/></svg>
+        </a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -744,19 +766,6 @@
       renderRecipe();
     }
 
-    function renderPhotos(photos) {
-      const grid = document.getElementById('photoStripGrid');
-      if (!photos.length) {
-        grid.innerHTML = `<p style="color:#524B5E;">No gallery photos yet—upload them anytime in Pages CMS!</p>`;
-        return;
-      }
-      grid.innerHTML = photos.slice(0, 6).map(p => `
-        <div class="photo-tile" onclick="openLightbox('${fixPath(p.image)}','${(p.title || '').replace(/'/g, "\\'")}')">
-          <img src="${fixPath(p.image)}" alt="${p.title}" loading="lazy" />
-        </div>
-      `).join('');
-    }
-
     function openLightbox(src, caption) {
       document.getElementById('lightboxImg').src = src;
       document.getElementById('lightboxCaption').textContent = caption;
@@ -789,11 +798,6 @@
         document.getElementById('recipe-spotlight').style.display = 'none';
         renderJournal();
       });
-
-    fetch('data/gallery.json')
-      .then(r => r.ok ? r.json() : Promise.reject())
-      .then(d => renderPhotos((d.photos && d.photos.length) ? d.photos : []))
-      .catch(() => renderPhotos([]));
   </script>
 </body>
 </html>

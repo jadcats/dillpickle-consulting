@@ -29,11 +29,11 @@ content:
             label: Category
             type: select
             options:
-              values:
-                - Baking
-                - Cooking
-                - Design
-                - Travel
+            values:
+              - Baking
+              - Cooking
+              - Design
+              - Travel
             required: true
           - name: featured
             label: Feature on Homepage?
@@ -88,10 +88,10 @@ content:
                 list: true
                 fields:
                   - name: group_name
-                    label: Component Name (e.g., For the Dill Sauce)
+                    label: Component Name
                     type: string
                   - name: items
-                    label: Ingredients (Qty + Unit + Ingredient + Prep)
+                    label: Ingredient
                     type: string
                     list: true
               - name: instructions
@@ -117,12 +117,12 @@ content:
             label: Collection
             type: select
             options:
-              values:
-                - Travel & Places
-                - Food & Kitchen
-                - Home & Details
-                - Taylor & Toby
-                - Portraits & Everyday
+            values:
+              - Travel & Places
+              - Food & Kitchen
+              - Home & Details
+              - Taylor & Toby
+              - Portraits & Everyday
             required: true
           - name: image
             label: Photo

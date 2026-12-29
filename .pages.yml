@@ -32,9 +32,9 @@ content:
             options:
               values:
                 - The Pickle Jar
-                - Baking
-                - Cooking
+                - The Kitchen
                 - Design
+                - Photography
                 - Travel
             required: true
           - name: featured
